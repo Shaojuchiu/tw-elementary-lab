@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台灣國小互動學習網｜注音冒險島</title>
+<meta name="description" content="免費、免註冊、可離線的台灣國小 1–6 年級互動學習網，從小一注音先修開始。">
+<link rel="stylesheet" href="shared/design-system.css">
+<style>
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; margin: 0; }
+  .brand svg { width: 44px; height: 44px; flex: none; }
+  .hero { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: center; background: linear-gradient(135deg, #fff3c4, #ffe0cc); text-decoration: none; color: var(--c-ink); }
+  .hero svg { width: 100%; max-width: 280px; height: auto; margin: 0 auto; display: block; }
+  .hero h2 { font-size: 28px; }
+  .hero .cta { margin-top: 8px; }
+  .soon-card { background: #f1ece0; border-style: dashed; box-shadow: none; }
+  .soon-tag { display: inline-block; padding: 2px 12px; border-radius: 999px; background: var(--c-yellow); border: 2px solid var(--c-border); font-weight: 700; font-size: 15px; }
+  .section-title { margin: 24px 0 8px; font-size: 22px; }
+  .parent-panel textarea { width: 100%; min-height: 96px; }
+  .parent-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .gate-wrap { text-align: center; margin: 24px 0 8px; }
+  .gate-hint { font-size: 14px; color: var(--c-ink-soft); }
+  @media (min-width: 768px) { .hero { grid-template-columns: 280px 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="topbar">
+    <h1 class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="home-logo-sun" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffd54a"/>
+            <stop offset="1" stop-color="#ff7a3d"/>
+          </linearGradient>
+        </defs>
+        <circle cx="24" cy="24" r="20" fill="url(#home-logo-sun)" stroke="#3b2a1a" stroke-width="3"/>
+        <circle cx="17" cy="21" r="3" fill="#3b2a1a"/>
+        <circle cx="31" cy="21" r="3" fill="#3b2a1a"/>
+        <path d="M15 30 Q24 39 33 30" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>國小互動學習網</span>
+    </h1>
+    <div class="level-switch" role="group" aria-label="難度切換">
+      <button type="button" id="home-lv-standard" data-level="standard" aria-pressed="true">一般</button>
+      <button type="button" id="home-lv-advanced" data-level="advanced" aria-pressed="false">進階</button>
+    </div>
+  </header>
+
+  <main>
+    <h2 class="section-title">現在就開始</h2>
+    <a class="card hero" id="home-bopomofo-link" href="bopomofo/index.html">
+      <svg viewBox="0 0 280 200" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="home-hero-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#bfe6ff"/>
+            <stop offset="1" stop-color="#fff3c4"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="272" height="192" rx="24" fill="url(#home-hero-sky)" stroke="#3b2a1a" stroke-width="4"/>
+        <circle cx="228" cy="48" r="22" fill="#ffd54a" stroke="#3b2a1a" stroke-width="3"/>
+        <path d="M4 160 Q70 120 140 150 T276 140 V196 H4 Z" fill="#7bd389" stroke="#3b2a1a" stroke-width="3"/>
+        <rect x="60" y="86" width="64" height="64" rx="12" fill="#ff7a3d" stroke="#3b2a1a" stroke-width="4"/>
+        <rect x="128" y="104" width="64" height="46" rx="12" fill="#2f7fd6" stroke="#3b2a1a" stroke-width="4"/>
+        <circle cx="84" cy="108" r="5" fill="#fff"/><circle cx="100" cy="108" r="5" fill="#fff"/>
+        <circle cx="152" cy="122" r="4" fill="#fff"/><circle cx="168" cy="122" r="4" fill="#fff"/>
+        <path d="M80 126 Q92 136 104 126" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <span class="soon-tag" style="background:var(--c-green);color:#fff">小一先修・免費開放</span>
+        <h2>注音冒險島</h2>
+        <p>三十七個注音符號，邊聽邊玩邊描紅，輕鬆跨過小一前十週。</p>
+        <span class="btn btn-primary cta" data-child-touch>出發冒險</span>
+      </div>
+    </a>
+
+    <h2 class="section-title">下一站</h2>
+    <div class="grid">
+      <div class="card soon-card" aria-disabled="true">
+        <span class="soon-tag">籌備中</span>
+        <h3>低年級國語</h3>
+        <p>生字筆順與造詞，慢慢來。</p>
+      </div>
+      <div class="card soon-card" aria-disabled="true">
+        <span class="soon-tag">即將開放</span>
+        <h3>低年級數學</h3>
+        <p>合成分解、數線、時鐘與錢幣。</p>
+      </div>
+      <div class="card soon-card" aria-disabled="true">
+        <span class="soon-tag">敬請期待</span>
+        <h3>中高年級數理</h3>
+        <p>九九乘法與分數面積實驗室。</p>
+      </div>
+      <div class="card soon-card" aria-disabled="true">
+        <span class="soon-tag">準備中</span>
+        <h3>自然與英文</h3>
+        <p>自然實驗、Phonics 自然發音。</p>
+      </div>
+      <div class="card soon-card" aria-disabled="true">
+        <span class="soon-tag">預計上線</span>
+        <h3>六年級銜接國中</h3>
+        <p>進階模式直通國中先修。</p>
+      </div>
+    </div>
+
+    <div class="gate-wrap">
+      <button type="button" class="parent-gate-btn" id="home-parent-gate" aria-label="家長專區，長按兩秒進入">
+        <span class="gate-fill"></span><span>家長專區（長按 2 秒）</span>
+      </button>
+      <p class="gate-hint">給大人：設定人聲與備份進度</p>
+    </div>
+
+    <section class="card parent-gate-panel parent-panel" id="home-parent-panel" data-parent-only="true" hidden>
+      <h2>家長專區</h2>
+      <h3>人聲設定</h3>
+      <div id="home-voice-selector"></div>
+      <h3>進度備份</h3>
+      <div class="parent-actions">
+        <button type="button" id="home-export">匯出 JSON</button>
+        <button type="button" id="home-import">匯入 JSON</button>
+        <button type="button" id="home-parent-close" class="btn-ghost">收起</button>
+      </div>
+      <textarea id="home-backup-text" placeholder="匯出的內容會顯示在這裡；要匯入時請貼上 JSON。" aria-label="備份 JSON"></textarea>
+      <p id="home-backup-msg" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>本站免費、免註冊、無廣告，可離線使用。</p>
+    <p>程式碼採 PolyForm Noncommercial 1.0.0；教材、插圖與語音素材採 CC BY-NC-SA 4.0。任何商業使用須事先取得原作者書面同意。</p>
+  </footer>
+</div>
+
+<script src="shared/storage.js"></script>
+<script src="shared/speech-audio.js"></script>
+<script>
+(function () {
+  var ST = window.TW_EL_STORAGE;
+  var AU = window.TW_EL_AUDIO;
+  var link = document.getElementById('home-bopomofo-link');
+  var btns = document.querySelectorAll('.level-switch button');
+
+  function sync() {
+    var lv = ST.getDifficulty();
+    link.setAttribute('href', 'bopomofo/index.html?level=' + lv);
+    Array.prototype.forEach.call(btns, function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-level') === lv));
+    });
+  }
+  Array.prototype.forEach.call(btns, function (b) {
+    b.addEventListener('click', function () {
+      ST.setDifficulty(b.getAttribute('data-level'));
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.set('level', ST.getDifficulty());
+        window.history.replaceState(null, '', u.toString());
+      } catch (e) {}
+      if (AU) AU.playClick();
+      sync();
+    });
+  });
+  sync();
+
+  /* 家長長按 2 秒 */
+  var gate = document.getElementById('home-parent-gate');
+  var panel = document.getElementById('home-parent-panel');
+  var timer = null;
+  function cancel() {
+    clearTimeout(timer);
+    timer = null;
+    gate.classList.remove('holding');
+  }
+  gate.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    gate.classList.add('holding');
+    timer = setTimeout(function () {
+      cancel();
+      panel.hidden = false;
+      if (AU) AU.renderVoiceSelector(document.getElementById('home-voice-selector'));
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 2000);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { gate.addEventListener(ev, cancel); });
+  gate.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  document.getElementById('home-parent-close').addEventListener('click', function () { panel.hidden = true; });
+
+  var txt = document.getElementById('home-backup-text');
+  var msg = document.getElementById('home-backup-msg');
+  document.getElementById('home-export').addEventListener('click', function () {
+    var json = ST.exportBackupJson();
+    txt.value = json;
+    try {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+      a.download = 'tw-el-backup.json';
+      a.click();
+    } catch (e) {}
+    msg.textContent = '已匯出備份。';
+  });
+  document.getElementById('home-import').addEventListener('click', function () {
+    var r = ST.importBackupJson(txt.value);
+    msg.textContent = r.ok ? '已匯入 ' + r.count + ' 筆設定。' : '內容格式不對，請再貼一次。';
+    if (r.ok) sync();
+  });
+
+  if (AU) AU.init();
+})();
+</script>
+</body>
+</html>

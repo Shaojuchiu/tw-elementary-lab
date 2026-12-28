@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>注音冒險島 ‧ 小一注音先修</title>
+<link rel="stylesheet" href="../shared/design-system.css">
+<link rel="stylesheet" href="bopomofo.css">
+</head>
+<body>
+<header class="bpm-top" role="banner">
+  <a class="bpm-btn bpm-back" id="bpm-back" href="../index.html" aria-label="回首頁">🏠<span class="bpm-btn-label">首頁</span></a>
+  <div class="bpm-stars" aria-live="polite" title="星星勳章">⭐ <b id="bpm-star-count">0</b></div>
+  <div class="bpm-diff" role="group" aria-label="難度切換">
+    <button type="button" class="bpm-btn bpm-diff-btn" data-level="standard" aria-pressed="true">🌱 一般</button>
+    <button type="button" class="bpm-btn bpm-diff-btn" data-level="advanced" aria-pressed="false">🚀 進階</button>
+  </div>
+  <button type="button" class="bpm-btn bpm-voice-btn" id="bpm-voice-open" aria-label="人聲試聽與選擇">🔊<span class="bpm-btn-label">人聲</span></button>
+</header>
+
+<nav class="bpm-tabs" role="tablist" aria-label="注音冒險島分頁">
+  <button type="button" class="bpm-btn bpm-tab" role="tab" data-tab="wall" aria-selected="true">🧱<span>37音牆</span></button>
+  <button type="button" class="bpm-btn bpm-tab" role="tab" data-tab="trace" aria-selected="false">✍️<span>描紅</span></button>
+  <button type="button" class="bpm-btn bpm-tab" role="tab" data-tab="lego" aria-selected="false">🧩<span>積木機</span></button>
+  <button type="button" class="bpm-btn bpm-tab" role="tab" data-tab="boss" aria-selected="false">👾<span>魔王</span></button>
+</nav>
+
+<main class="bpm-main" id="bpm-main">
+  <div class="bpm-toast" id="bpm-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- 分頁 1：37 音聲韻互動牆 -->
+  <section class="bpm-panel" id="panel-wall" role="tabpanel" aria-label="37音聲韻互動牆">
+    <div id="bpm-wall"></div>
+    <article class="bpm-card bpm-detail" id="bpm-detail" hidden>
+      <div class="bpm-detail-head">
+        <div class="bpm-big-sym" id="bpm-d-sym" aria-hidden="true"></div>
+        <div class="bpm-detail-actions">
+          <button type="button" class="bpm-btn bpm-primary" id="bpm-d-speak">🔊 再聽一次</button>
+          <button type="button" class="bpm-btn" id="bpm-d-slow">🐢 慢慢唸</button>
+          <button type="button" class="bpm-btn bpm-accent" id="bpm-d-trace" hidden>✍️ 練習描紅</button>
+        </div>
+      </div>
+      <div class="bpm-d-svg" id="bpm-d-svg"></div>
+      <p class="bpm-tip" id="bpm-d-mouth"></p>
+      <p class="bpm-tip bpm-mnemonic" id="bpm-d-mnemonic"></p>
+      <div class="bpm-example">
+        <span class="bpm-ruby" id="bpm-d-ruby"></span>
+        <button type="button" class="bpm-btn" id="bpm-d-word" aria-label="朗讀例詞">🔊 例詞</button>
+      </div>
+      <div class="bpm-example">
+        <span class="bpm-sentence" id="bpm-d-sentence"></span>
+        <button type="button" class="bpm-btn" id="bpm-d-sent" aria-label="朗讀例句">🔊 例句</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- 分頁 2：描紅 -->
+  <section class="bpm-panel" id="panel-trace" role="tabpanel" aria-label="筆順描紅" hidden>
+    <div class="bpm-pick" id="bpm-trace-pick" role="group" aria-label="選擇要描的注音"></div>
+    <div class="bpm-trace-box">
+      <div class="bpm-canvas-wrap" id="bpm-canvas-wrap">
+        <canvas id="bpm-ghost" width="320" height="320" aria-hidden="true"></canvas>
+        <canvas id="bpm-draw" width="320" height="320" data-drawable="true" aria-label="描紅畫布：用手指、滑鼠或觸控筆沿著字模描"></canvas>
+      </div>
+      <div class="bpm-meter" aria-label="描紅完成度"><div class="bpm-meter-fill" id="bpm-meter-fill"></div></div>
+      <p class="bpm-tip" id="bpm-trace-msg">從綠點開始，沿著字描一描！</p>
+      <div class="bpm-row">
+        <button type="button" class="bpm-btn bpm-primary" id="bpm-trace-demo">▶️ 筆順示範</button>
+        <button type="button" class="bpm-btn" id="bpm-trace-clear">🔄 重寫</button>
+        <button type="button" class="bpm-btn" id="bpm-trace-speak">🔊 聽聽看</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分頁 3：三拼積木 -->
+  <section class="bpm-panel" id="panel-lego" role="tabpanel" aria-label="三拼樂高積木機" hidden>
+    <div class="bpm-card bpm-lego-out">
+      <div class="bpm-lego-zy" id="bpm-lego-zy" aria-live="polite">　</div>
+      <div class="bpm-row">
+        <button type="button" class="bpm-btn bpm-primary" id="bpm-lego-speak">🔊 唸唸看</button>
+        <button type="button" class="bpm-btn" id="bpm-lego-reset">🧹 清空</button>
+        <button type="button" class="bpm-btn bpm-accent" id="bpm-lego-rand">🎲 隨機挑戰</button>
+        <button type="button" class="bpm-btn bpm-primary" id="bpm-lego-replay" hidden>🔊 再聽題目</button>
+      </div>
+      <p class="bpm-tip" id="bpm-lego-msg">選一塊積木，亮亮的就是可以拼的喔！</p>
+      <div id="bpm-lego-card"></div>
+    </div>
+    <h3 class="bpm-h">聲母</h3><div class="bpm-bricks" id="bpm-bricks-i"></div>
+    <h3 class="bpm-h">介音</h3><div class="bpm-bricks" id="bpm-bricks-m"></div>
+    <h3 class="bpm-h">韻母</h3><div class="bpm-bricks" id="bpm-bricks-f"></div>
+    <h3 class="bpm-h">聲調</h3><div class="bpm-bricks" id="bpm-bricks-t"></div>
+  </section>
+
+  <!-- 分頁 4：魔王 -->
+  <section class="bpm-panel" id="panel-boss" role="tabpanel" aria-label="四大魔王闖關" hidden>
+    <div id="bpm-boss-menu" class="bpm-boss-menu"></div>
+    <article class="bpm-card" id="bpm-boss-play" hidden>
+      <div class="bpm-boss-bar">
+        <button type="button" class="bpm-btn" id="bpm-boss-quit" aria-label="回魔王選單">⬅️</button>
+        <div class="bpm-dots" id="bpm-boss-dots" aria-label="進度"></div>
+      </div>
+      <div class="bpm-q-prompt" id="bpm-q-prompt"></div>
+      <div class="bpm-row">
+        <button type="button" class="bpm-btn bpm-primary" id="bpm-q-speak">🔊 聽題目</button>
+        <button type="button" class="bpm-btn" id="bpm-q-tone" hidden>🎵 聽聲調線</button>
+      </div>
+      <div class="bpm-tone-svg" id="bpm-q-curve" hidden></div>
+      <div class="bpm-options" id="bpm-q-options"></div>
+      <p class="bpm-tip bpm-hint" id="bpm-q-hint" hidden></p>
+      <div class="bpm-row"><button type="button" class="bpm-btn bpm-primary" id="bpm-q-next" hidden>下一題 ➡️</button></div>
+    </article>
+    <article class="bpm-card bpm-center" id="bpm-boss-end" hidden>
+      <div class="bpm-end-stars" id="bpm-end-stars"></div>
+      <h2 id="bpm-end-title">闖關成功！</h2>
+      <div class="bpm-row">
+        <button type="button" class="bpm-btn bpm-primary" id="bpm-end-again">🔁 再玩一次</button>
+        <button type="button" class="bpm-btn" id="bpm-end-menu">👾 選別隻魔王</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- 家長專區 -->
+  <section class="bpm-panel bpm-parent" id="panel-parent" data-parent-only="true" aria-label="家長專區" hidden>
+    <div class="bpm-row bpm-between">
+      <h2>👪 家長專區</h2>
+      <button type="button" class="bpm-btn bpm-primary" id="bpm-parent-close">離開家長區</button>
+    </div>
+    <article class="bpm-card">
+      <h3>37 音弱項熱力圖</h3>
+      <div class="bpm-legend"><i class="h0"></i>未練習 <i class="h1"></i>要加油 <i class="h2"></i>進步中 <i class="h3"></i>很熟了</div>
+      <div class="bpm-heat" id="bpm-heat"></div>
+    </article>
+    <article class="bpm-card">
+      <h3>自訂聽寫清單</h3>
+      <form class="bpm-row" id="bpm-dict-form">
+        <input type="text" id="bpm-dict-input" class="bpm-input" maxlength="12" placeholder="輸入詞彙，例如：爸爸" aria-label="新增聽寫詞彙">
+        <button type="submit" class="bpm-btn bpm-primary">➕ 新增</button>
+      </form>
+      <ul class="bpm-dict" id="bpm-dict-list"></ul>
+      <div class="bpm-row">
+        <button type="button" class="bpm-btn bpm-accent" id="bpm-dict-start">📣 開始報讀</button>
+        <button type="button" class="bpm-btn" id="bpm-dict-again" hidden>🔊 再唸一次</button>
+        <button type="button" class="bpm-btn" id="bpm-dict-next" hidden>下一個 ➡️</button>
+      </div>
+      <p class="bpm-tip" id="bpm-dict-status"></p>
+    </article>
+    <article class="bpm-card">
+      <h3>人聲選擇與語速</h3>
+      <div id="bpm-parent-voice"></div>
+    </article>
+    <article class="bpm-card">
+      <h3>備份（tw_el_* 資料）</h3>
+      <div class="bpm-row">
+        <button type="button" class="bpm-btn bpm-primary" id="bpm-export">⬇️ 匯出 JSON</button>
+        <label class="bpm-btn" for="bpm-import-file">⬆️ 匯入 JSON</label>
+        <input type="file" id="bpm-import-file" accept="application/json,.json" hidden>
+      </div>
+      <p class="bpm-tip" id="bpm-backup-msg"></p>
+    </article>
+  </section>
+</main>
+
+<div class="bpm-gate">
+  <button type="button" class="bpm-btn bpm-gate-btn" id="bpm-gate" aria-label="家長入口：請長按 2 秒">
+    <svg viewBox="0 0 44 44" class="bpm-ring" aria-hidden="true"><circle class="bpm-ring-bg" cx="22" cy="22" r="19"/><circle class="bpm-ring-fg" id="bpm-ring-fg" cx="22" cy="22" r="19"/></svg>
+    <span>👪</span>
+  </button>
+  <span class="bpm-gate-tip">家長長按 2 秒</span>
+</div>
+
+<div class="bpm-overlay" id="bpm-voice-dlg" role="dialog" aria-modal="true" aria-label="人聲選擇" hidden>
+  <div class="bpm-modal">
+    <h3>🔊 人聲選擇</h3>
+    <div id="bpm-voice-box"></div>
+    <div class="bpm-row"><button type="button" class="bpm-btn bpm-primary" id="bpm-voice-close">完成</button></div>
+  </div>
+</div>
+
+<div class="bpm-overlay" id="bpm-rest" role="dialog" aria-modal="true" aria-label="護眼休息" hidden>
+  <div class="bpm-modal bpm-center">
+    <div class="bpm-rest-emoji" aria-hidden="true">👀🌳</div>
+    <h2>小眼睛看遠方休息一下</h2>
+    <div class="bpm-rest-count"><b id="bpm-rest-sec">30</b> 秒</div>
+    <button type="button" class="bpm-btn bpm-primary" id="bpm-rest-skip">我休息好了</button>
+  </div>
+</div>
+
+<footer class="bpm-footer">
+  <p>程式碼：PolyForm Noncommercial 1.0.0 ｜ 教材、插圖與語音素材：CC BY-NC-SA 4.0</p>
+  <p>注音筆順向量與 37 音標準真人發音：2017 © 教育部，國語注音符號手冊-開放部件（CC BY 4.0）</p>
+  <p>非商業公益專案，任何商業使用須事先取得原作者書面同意。</p>
+</footer>
+
+<script src="../shared/storage.js"></script>
+<script src="../shared/speech-audio.js"></script>
+<script src="data/symbols.js"></script>
+<script src="data/syllables.js"></script>
+<script src="data/bosses.js"></script>
+<script src="data/moe-assets.js"></script>
+<script src="bopomofo.js"></script>
+</body>
+</html>

@@ -204,6 +204,50 @@ function verifyStaticAndData() {
         const svgs = extractSvgStrings(val);
         fileSvgs += svgs.length;
         svgs.forEach((svg, idx) => checkSvgDefsUniqueness(svg, `${rel}:${gName}#svg${idx + 1}`, globalDefsMap));
+
+        if (gName === 'TW_EL_AUDIO_MANIFEST' && val && typeof val === 'object') {
+          const modRoot = path.dirname(path.dirname(path.join(ROOT, rel)));
+          const entries = Object.entries(val);
+          if (entries.length === 0) {
+            fail(`[AUDIO-MANIFEST] ${rel} 掛載空的 TW_EL_AUDIO_MANIFEST`);
+          }
+          for (const [k, audioRel] of entries) {
+            if (typeof audioRel !== 'string' || !audioRel.trim()) {
+              fail(`[AUDIO-MANIFEST] ${rel} 鍵 "${k}" 路徑無效`);
+              continue;
+            }
+            const candidateMod = path.resolve(modRoot, audioRel);
+            const candidateRoot = path.resolve(ROOT, audioRel);
+            const target = fs.existsSync(candidateMod) ? candidateMod : candidateRoot;
+            if (!fs.existsSync(target)) {
+              fail(`[AUDIO-MISSING] ${rel} 找不到音檔 ${audioRel}（key=${k}）`);
+            } else if (fs.statSync(target).size <= 0) {
+              fail(`[AUDIO-EMPTY] ${rel} 音檔為空（0 bytes）：${audioRel}（key=${k}）`);
+            }
+          }
+        }
+
+        if (gName === 'TW_EL_BOPOMOFO_MOE_GLYPHS' && val && typeof val === 'object') {
+          const glyphKeys = Object.keys(val);
+          if (glyphKeys.length !== 37) {
+            fail(`[MOE-GLYPHS] ${rel} 應包含 37 個注音字形，實際為 ${glyphKeys.length}`);
+          }
+          for (const gk of glyphKeys) {
+            const g = val[gk];
+            if (!g || !Array.isArray(g.strokes) || g.strokes.length === 0) {
+              fail(`[MOE-GLYPHS] ${rel} 字形 "${gk}" 缺少非空 strokes 陣列`);
+              continue;
+            }
+            g.strokes.forEach((st, idx) => {
+              if (!st || typeof st.outline !== 'string' || !st.outline.trim()) {
+                fail(`[MOE-GLYPHS] ${rel} 字形 "${gk}" 第 ${idx + 1} 筆缺少非空 outline`);
+              }
+              if (!st || !Array.isArray(st.track) || st.track.length < 2) {
+                fail(`[MOE-GLYPHS] ${rel} 字形 "${gk}" 第 ${idx + 1} 筆缺少有效 track（至少 2 點）`);
+              }
+            });
+          }
+        }
       }
 
       totalQuestions += fileQuestions;
@@ -220,7 +264,7 @@ function verifyStaticAndData() {
   const localPathRe = /(?:[A-Za-z]:\\(?:Users|我的雲端硬碟|Windows|Program Files)|file:\/\/\/[A-Za-z]:)/i;
   const shamePatterns = [
     { re: /❌/, label: '紅叉符號 ❌' },
-    { re: /答錯了|你錯了|不及格|0\s*分/, label: '負面羞辱字眼' },
+    { re: /答錯了|你錯了|不及格|(?<!\d)0\s*分/, label: '負面羞辱字眼' },
   ];
 
   for (const full of allCodeFiles) {
@@ -260,7 +304,7 @@ function verifyStaticAndData() {
     for (const m of assetMatches) {
       const ref = m[1];
       if (/^(?:https?:|mailto:|tel:|data:|javascript:|#)/i.test(ref)) continue;
-      const target = path.resolve(baseDir, ref);
+      const target = path.resolve(baseDir, ref.split(/[?#]/)[0]);
       if (!fs.existsSync(target)) {
         fail(`[BROKEN-LINK] ${page} 相對資源或連結不存在：${ref}`);
       }
