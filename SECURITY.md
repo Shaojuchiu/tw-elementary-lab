@@ -7,7 +7,8 @@
 
 ## 內建資安與兒童隱私防線
 1. **瀏覽器級嚴格 CSP（零外部連線）**：所有正式 HTML 頁面強制宣告 `<meta http-equiv="Content-Security-Policy">`（`default-src 'none'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`），禁止行內 `<script>` 與任何網路外傳請求，確保兒童學習紀錄與家長自訂聽寫清單 100% 留存於本機裝置。
-2. **本機儲存與 JSON 備份加固**：`shared/storage.js` 對 `importBackupJson()` 實施鍵名白名單（僅限 `tw_el_*` 合法鍵）、容量上限（256 KB／40 鍵／單鍵 64 KB）與 `JSON.parse` 原型污染過濾（剔除 `__proto__`、`constructor`、`prototype`），防範惡意備份檔造成同源 `localStorage` 配額耗盡（DoS）。
+2. **本機儲存與 JSON 備份加固**：`shared/storage.js` 對 `importBackupJson()` 實施鍵名白名單（僅限 `tw_el_*` 合法鍵）、容量上限（256 KB／40 鍵／單鍵 64 KB）與 `JSON.parse` 原型污染過濾（剔除 `__proto__`、`constructor`、`prototype`），前端選檔前亦先攔截超過 256 KB 之檔案，防範惡意備份檔造成同源 `localStorage` 配額耗盡（DoS）。
+3. **防第三方 iframe 盜框與語音隱私透明**：`shared/storage.js` 內建 `window.top !== window.self` 偵測橫幅，防止第三方網站以 `<iframe>` 盜嵌本站並夾帶外部廣告；家長自訂聽寫區亦明確提醒勿輸入姓名／電話等個資（線上自然人聲由瀏覽器系統語音服務合成，純離線請選本機人聲）。
 3. **供應鏈與 PR 自動化防線**：
    - `scripts/verify.mjs` 載入資料檔前先攔截高危逃逸語法（`__proto__`、`.constructor`、`eval`/`Function`、`require`/`child_process`/`process.*`），並以 `Object.create(null)`＋V8 `codeGeneration: { strings: false, wasm: false }`＋5 秒逾時隔離 `node:vm` 執行環境。
    - 全站所有內嵌 `<svg>` 皆經自動化掃描禁止 `<script>`、`<foreignObject>`、`on*=` 事件與 `javascript:`／外部 `xlink:href`。

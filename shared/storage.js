@@ -186,4 +186,24 @@
     },
   };
   window.TW_EL_STORAGE = api;
+
+  /* 防第三方 iframe 盜框塞廣告提示（純 DOM，符合嚴格 CSP） */
+  (function () {
+    try {
+      if (window.top === window.self) return;
+    } catch (e) {
+      /* 跨源存取 window.top 拋錯即代表正被外部網站嵌入 */
+    }
+    function showFrameNotice() {
+      if (!document.body || document.getElementById('tw-el-frame-notice')) return;
+      var bar = document.createElement('div');
+      bar.id = 'tw-el-frame-notice';
+      bar.setAttribute('role', 'alert');
+      bar.style.cssText = 'background:#fff3bf;color:#3b2a1a;border-bottom:3px solid #e09a1a;padding:10px 14px;font-size:15px;font-weight:700;text-align:center;';
+      bar.textContent = '⚠️ 您正透過外部網站嵌入開啟。正版免費無廣告官方網址：https://shaojuchiu.github.io/tw-elementary-lab/';
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showFrameNotice);
+    else showFrameNotice();
+  })();
 })();

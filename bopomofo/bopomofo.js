@@ -847,6 +847,10 @@
     $('bpm-backup-msg').textContent = '已匯出備份檔。';
   }
   function importBackup(file) {
+    if (!file || file.size > 262144) {
+      $('bpm-backup-msg').textContent = '檔案超過 256 KB 安全上限，請確認選擇正確的備份 JSON 檔。';
+      return;
+    }
     var r = new FileReader();
     r.onload = function () {
       var res = safe(function () { return S.importBackupJson(String(r.result)); }, false);
