@@ -67,8 +67,20 @@
     }
     if (!p || typeof p !== 'object') p = {};
     if (!p.symbols || typeof p.symbols !== 'object') p.symbols = {};
+    if (!p.bossStats || typeof p.bossStats !== 'object') p.bossStats = {};
     if (typeof p.roundsDone !== 'number') p.roundsDone = 0;
     return p;
+  }
+  function recordBossStat(qId, type) {
+    if (!qId) return;
+    var p = loadProgress();
+    var st = p.bossStats[qId] || (p.bossStats[qId] = { seen: 0, ok: 0, miss: 0 });
+    if (type === 'miss') st.miss = (st.miss || 0) + 1;
+    else {
+      st.seen = (st.seen || 0) + 1;
+      if (type === 'done-first') st.ok = (st.ok || 0) + 1;
+    }
+    saveProgress(p);
   }
   function saveProgress(p) {
     var ok = false;
@@ -459,7 +471,7 @@
   }
 
   /* ---------- 分頁 3：積木 ---------- */
-  var L = { i: null, m: null, f: null, t: null, target: null };
+  var L = { i: null, m: null, f: null, t: null, target: null, recent: [] };
   var TONE_MARK = { 1: '', 2: 'ˊ', 3: 'ˇ', 4: 'ˋ', 5: '˙' };
   var TRIPLES = [];
   function buildTriples() {
@@ -566,11 +578,22 @@
     else toast('先拼出一個完整的音吧！');
   }
   function legoRandom() {
-    var keys = Object.keys(VALID).filter(function (k) { return VALID[k] && VALID[k].tones && Object.keys(VALID[k].tones).length; });
-    if (!keys.length) return;
-    var k = keys[Math.floor(Math.random() * keys.length)], ts = Object.keys(VALID[k].tones), t = Number(ts[Math.floor(Math.random() * ts.length)]);
+    var all = [];
+    Object.keys(VALID).forEach(function (k) {
+      var e = VALID[k];
+      if (!e || !e.tones) return;
+      Object.keys(e.tones).forEach(function (t) {
+        all.push({ k: k, t: Number(t), id: k + '|' + t });
+      });
+    });
+    if (!all.length) return;
+    var avail = all.filter(function (x) { return L.recent.indexOf(x.id) === -1; });
+    if (!avail.length) { L.recent = []; avail = all; }
+    var pick = avail[Math.floor(Math.random() * avail.length)];
+    L.recent.push(pick.id);
+    if (L.recent.length > 20) L.recent.shift();
     L.i = L.m = L.f = L.t = null;
-    L.target = { k: k, t: t };
+    L.target = { k: pick.k, t: pick.t };
     $('bpm-lego-msg').textContent = '🎲 聽聽看，用積木拼出你聽到的注音和聲調！';
     renderBricks(); speakTarget();
   }
@@ -597,7 +620,7 @@
   }
 
   /* ---------- 分頁 4：魔王 ---------- */
-  var B = { boss: null, qs: [], idx: 0, firstTry: 0, answered: false, tried: false };
+  var B = { boss: null, qs: [], idx: 0, firstTry: 0, answered: false, tried: false, lastRoundIds: {} };
   var TONE_LV = { 1: [5, 5], 2: [3, 5], 3: [2, 1, 4], 4: [5, 1], 5: [2, 2] };
   function toneSvg(n) {
     var lv = TONE_LV[n] || TONE_LV[1], y = function (v) { return 74 - (v - 1) * 14; };
@@ -609,19 +632,55 @@
       '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#f08a4b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<circle cx="' + pts[0].split(',')[0] + '" cy="' + pts[0].split(',')[1] + '" r="6" fill="#2fae57"/></svg>';
   }
+  function bossBankProgress(boss, lv) {
+    var pool = (boss && boss.rounds && (boss.rounds[lv] || boss.rounds.standard)) || [];
+    var stats = loadProgress().bossStats;
+    var practiced = 0;
+    pool.forEach(function (q) {
+      var st = stats[q.id];
+      if (st && st.seen > 0) practiced++;
+    });
+    return { practiced: practiced, total: pool.length };
+  }
   function renderBossMenu() {
     $('bpm-boss-menu').innerHTML = BOSSES.map(function (b) {
-      return '<button type="button" class="bpm-btn bpm-boss-card" data-boss="' + esc(b.id) + '">' + (b.iconSvg || '<span style="font-size:44px">👾</span>') + '<span>' + esc(b.title) + '</span><small>' + esc(b.subtitle || '') + '</small></button>';
+      var prog = bossBankProgress(b, level);
+      var badge = prog.practiced > 0 ? ('已練 ' + prog.practiced + ' / ' + prog.total + ' 題') : ('共 ' + prog.total + ' 題庫');
+      return '<button type="button" class="bpm-btn bpm-boss-card" data-boss="' + esc(b.id) + '">' + (b.iconSvg || '<span style="font-size:44px">👾</span>') + '<span>' + esc(b.title) + '</span><small>' + esc(b.subtitle || '') + '</small><span class="bpm-boss-prog' + (prog.practiced > 0 ? ' has-prog' : '') + '">' + esc(badge) + '</span></button>';
     }).join('') || '<p class="bpm-tip">魔王資料載入中…</p>';
   }
   function resetBossView() {
+    renderBossMenu();
     $('bpm-boss-menu').hidden = false; $('bpm-boss-play').hidden = true; $('bpm-boss-end').hidden = true;
   }
   function startBoss(id) {
     var b = BOSSES.filter(function (x) { return x.id === id; })[0]; if (!b) return;
     var pool = (b.rounds && (b.rounds[level] || b.rounds.standard)) || [];
-    B.boss = b; B.qs = pool.slice(0, 8); B.idx = 0; B.firstTry = 0;
-    if (!B.qs.length) return;
+    if (!pool.length) return;
+    var roundSize = level === 'advanced' ? 8 : 6;
+    var stats = loadProgress().bossStats;
+    var prevKey = id + '|' + level;
+    var prevMap = B.lastRoundIds[prevKey] || {};
+    var weak = [], unseen = [], rest = [];
+    pool.forEach(function (q) {
+      var st = stats[q.id];
+      if (st && (st.miss || 0) > (st.ok || 0)) weak.push(q);
+      else if (!st || !st.seen) unseen.push(q);
+      else rest.push(q);
+    });
+    weak = shuffle(weak);
+    unseen = shuffle(unseen);
+    rest = shuffle(rest).sort(function (a, bq) {
+      var sa = (stats[a.id] && stats[a.id].seen) || 0;
+      var sb = (stats[bq.id] && stats[bq.id].seen) || 0;
+      if (sa !== sb) return sa - sb;
+      return (prevMap[a.id] ? 1 : 0) - (prevMap[bq.id] ? 1 : 0);
+    });
+    var picked = weak.concat(unseen, rest).slice(0, roundSize);
+    var nextPrev = {};
+    picked.forEach(function (q) { nextPrev[q.id] = true; });
+    B.lastRoundIds[prevKey] = nextPrev;
+    B.boss = b; B.qs = shuffle(picked); B.idx = 0; B.firstTry = 0;
     $('bpm-boss-menu').hidden = true; $('bpm-boss-end').hidden = true; $('bpm-boss-play').hidden = false;
     showQ();
   }
@@ -657,6 +716,7 @@
     if (btn.dataset.opt === q.answerId) {
       B.answered = true; btn.classList.add('ok');
       if (!B.tried) B.firstTry++;
+      recordBossStat(q.id, B.tried ? 'done-retry' : 'done-first');
       bumpChars(q.targetSymbol, 'ok'); sfx('playSuccess');
       renderShields(B.idx + 1);
       if (q.toneNum) showToneHelper(q);
@@ -669,7 +729,7 @@
       }
       $('bpm-q-next').hidden = false; $('bpm-q-next').textContent = B.idx + 1 >= B.qs.length ? '完成 🎉' : '下一題 ➡️';
     } else {
-      B.tried = true; bumpChars(q.targetSymbol, 'miss');
+      B.tried = true; recordBossStat(q.id, 'miss'); bumpChars(q.targetSymbol, 'miss');
       shake(btn);
       if (q.toneNum && level === 'standard') showToneHelper(q);
       var hh = $('bpm-q-hint'); hh.hidden = false; hh.textContent = '💡 ' + (q.hintTip || '再聽一次，仔細聽聽看！');
@@ -685,9 +745,20 @@
     var n = B.qs.length, stars = Math.max(1, Math.min(3, Math.round(3 * B.firstTry / n) || 1));
     $('bpm-end-stars').textContent = '⭐'.repeat(stars);
     $('bpm-end-title').textContent = B.boss.title + ' 闖關成功！';
+    var prog = bossBankProgress(B.boss, level);
+    var progEl = $('bpm-end-prog');
+    if (!progEl) {
+      progEl = document.createElement('p');
+      progEl.id = 'bpm-end-prog';
+      progEl.className = 'bpm-tip bpm-end-prog';
+      $('bpm-end-title').insertAdjacentElement('afterend', progEl);
+    }
+    progEl.textContent = '🗺️ 已探索 ' + prog.practiced + ' / ' + prog.total + ' 題';
+    $('bpm-end-again').textContent = prog.practiced < prog.total ? '挑戰下一組新題 🔄' : '再來一輪 🔄';
     addStars(stars); confetti();
     var p = loadProgress(); p.roundsDone = (p.roundsDone || 0) + 1; saveProgress(p);
     safe(function () { S.recordRoundCompleted(); });
+    renderBossMenu();
     afterRound();
   }
 

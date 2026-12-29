@@ -66,3 +66,4 @@
 - **雙軌非商業授權聲明（必守）**：程式碼採 `PolyForm Noncommercial 1.0.0`，教材／插圖 SVG／語音素材採 `CC BY-NC-SA 4.0`；每個正式 HTML 頁面頁尾須明確標示雙軌非商授權聲明，任何商業使用須事前取得原作者書面同意。
 - **100% 原創版權紅線**：所有象形插圖 SVG、例詞圖卡、故事題幹與語音腳本一律原創，嚴禁直接搬運坊間正音班教材、出版社繪本插圖或受著作權保護之影音；嚴禁於程式碼內硬編碼本機絕對路徑（如 `G:\...`、`C:\Users\...`）、個人隱私或 API Key。
 - **可移植性與 CI 自動化**：全站連結與資源一律採相對路徑，確保零修改直上 GitHub Pages 子路徑及本機 `file://` 雙環境；由 `scripts/verify.mjs` 與 `.github/workflows/verify.yml` 自動攔截語法錯誤、非法難度鍵、CDN 殘留、絕對路徑洩漏、SVG `<defs>` 重複與 390px／56px 違規。
+- **國際化開源文件待辦（`README.en.md`）**：後續補齊 `README.en.md` 時須特設 **「Adapt This Blueprint to Your Language」** 專節，說明如何替換 `assets/audio/` 短音包、向量筆順 JSON 與合法音節白名單，讓各國偏鄉教師可直接移植成日文假名、韓文拼字、泰語或本土母語離線學習站。

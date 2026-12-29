@@ -96,6 +96,9 @@ ruby rt { font-size: .5em; }
 .bpm-boss-card { flex-direction: column; min-height: 140px; padding: 10px; text-align: center; white-space: normal; }
 .bpm-boss-card svg { width: 64px; height: 64px; }
 .bpm-boss-card small { font-weight: 400; font-size: 14px; }
+.bpm-boss-prog { margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: #fff3cf; color: #7a4f10; font-size: 13px; font-weight: 700; }
+.bpm-boss-prog.has-prog { background: #e3f7e8; color: #226634; }
+.bpm-end-prog { font-weight: 700; color: #2b5d34; background: #e8f7ec; }
 .bpm-boss-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .bpm-dots { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1 1 180px; min-width: 0; }
 .bpm-shield-txt { font-size: 15px; font-weight: 800; color: #8c5a18; white-space: nowrap; }
