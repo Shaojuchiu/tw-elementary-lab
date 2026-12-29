@@ -48,6 +48,14 @@
 
 ---
 
+## 安全性與兒童隱私保護
+
+- **瀏覽器級零外傳防線（嚴格 CSP）**：全站所有正式頁面皆啟用 `Content-Security-Policy`（`script-src 'self'; connect-src 'none'`），禁止行內腳本與任何對外網路連線，確保兒童學習紀錄與自訂聽寫清單 100% 留存於本機裝置。
+- **備份匯入與開源供應鏈加固**：JSON 備份匯入實施鍵名白名單、容量上限（256 KB）與原型污染過濾；自動化驗證腳本與 CI 內建 `node:vm` 逃逸防護、SVG 惡意標籤掃描與 `contents: read` 最小權限。
+- 完整安全架構與漏洞通報管道請見 **[SECURITY.md](./SECURITY.md)**。
+
+---
+
 ## 授權條款（雙軌非商業授權・非 MIT）
 
 - **程式碼**：[PolyForm Noncommercial License 1.0.0](./LICENSE)

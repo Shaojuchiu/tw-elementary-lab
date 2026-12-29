@@ -71,14 +71,30 @@ function discoverDataScripts() {
     .sort();
 }
 
+const UNSAFE_DATA_PATTERNS = [
+  { re: /\b__proto__\b/, label: '__proto__ 原型存取' },
+  { re: /(?:\.|\[['"`])constructor\b/, label: '.constructor 原型鏈逃逸' },
+  { re: /\b(?:eval|Function)\s*\(/, label: '動態 eval/Function 執行' },
+  { re: /\brequire\s*\(/, label: 'require() 呼叫' },
+  { re: /\bchild_process\b/, label: 'child_process 呼叫' },
+  { re: /\bprocess\s*\.\s*(?:mainModule|env|exit|binding|dlopen)\b/, label: 'Node process 存取' },
+];
+
 function loadDataScript(relPath) {
   const code = readText(relPath);
   if (code == null) return null;
-  const ctx = {
-    window: {},
-    console,
+  for (const pat of UNSAFE_DATA_PATTERNS) {
+    if (pat.re.test(code)) {
+      fail(`[SEC-DATA] ${relPath} 偵測到高危程式碼模式（${pat.label}），已拒絕執行`);
+      return null;
+    }
+  }
+  const win = Object.create(null);
+  const sandbox = Object.create(null);
+  Object.assign(sandbox, {
+    window: win,
+    globalThis: win,
     Math,
-    Date,
     JSON,
     Number,
     String,
@@ -92,20 +108,22 @@ function loadDataScript(relPath) {
     parseFloat,
     isNaN,
     isFinite,
-  };
-  ctx.globalThis = ctx.window;
+  });
+  const ctx = vm.createContext(sandbox, {
+    codeGeneration: { strings: false, wasm: false },
+  });
   try {
-    vm.runInNewContext(code, ctx, { filename: relPath });
+    vm.runInContext(code, ctx, { filename: relPath, timeout: 5000 });
   } catch (err) {
     fail(`[SYNTAX] ${relPath} 載入失敗：${err.message}`);
     return null;
   }
-  const elGlobals = Object.keys(ctx.window).filter((k) => k.startsWith('TW_EL_'));
+  const elGlobals = Object.keys(win).filter((k) => k.startsWith('TW_EL_'));
   if (elGlobals.length === 0) {
     fail(`[GLOBAL] ${relPath} 未掛載任何 window.TW_EL_* 全域變數`);
     return null;
   }
-  return { globals: elGlobals, window: ctx.window };
+  return { globals: elGlobals, window: win };
 }
 
 function collectObjectsDeep(node, visit, seen = new Set()) {
@@ -131,7 +149,20 @@ function extractSvgStrings(node, out = [], seen = new Set()) {
   return out;
 }
 
+function checkSvgSecurity(svgText, sourceLabel) {
+  if (/<script\b|<foreignObject\b/i.test(svgText)) {
+    fail(`[SEC-SVG] ${sourceLabel} 含禁止標籤（<script> 或 <foreignObject>）`);
+  }
+  if (/\bon[a-z]+\s*=/i.test(svgText)) {
+    fail(`[SEC-SVG] ${sourceLabel} 含行內事件處理器（on*=）`);
+  }
+  if (/javascript:|xlink:href\s*=\s*["']\s*https?:/i.test(svgText)) {
+    fail(`[SEC-SVG] ${sourceLabel} 含禁止協定或外部 xlink:href`);
+  }
+}
+
 function checkSvgDefsUniqueness(svgText, sourceLabel, globalDefsMap) {
+  checkSvgSecurity(svgText, sourceLabel);
   const defsMatches = svgText.matchAll(/<defs\b[^>]*>([\s\S]*?)<\/defs>/gi);
   for (const dm of defsMatches) {
     const inner = dm[1];
@@ -298,6 +329,12 @@ function verifyStaticAndData() {
     if (!html) continue;
     if (!html.includes('PolyForm Noncommercial 1.0.0') || !html.includes('CC BY-NC-SA 4.0')) {
       fail(`[LICENSE-FOOTER] ${page} 缺少雙軌非商業授權聲明（PolyForm Noncommercial 1.0.0 + CC BY-NC-SA 4.0）`);
+    }
+    if (!/http-equiv\s*=\s*["']Content-Security-Policy["']/i.test(html)) {
+      fail(`[SEC-CSP] ${page} 缺少 Content-Security-Policy <meta> 防線`);
+    }
+    if (/<script(?![^>]*\bsrc\s*=)[^>]*>[\s\S]*?<\/script>/i.test(html)) {
+      fail(`[SEC-CSP] ${page} 含行內 <script>，違反嚴格 script-src 'self' 政策`);
     }
     const baseDir = path.dirname(path.join(ROOT, page));
     const assetMatches = html.matchAll(/(?:href|src)\s*=\s*["']((?:\.\.?\/|[^"'#:]+?)[^"'?#]*)["']/gi);

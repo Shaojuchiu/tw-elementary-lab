@@ -66,4 +66,9 @@
 - **雙軌非商業授權聲明（必守）**：程式碼採 `PolyForm Noncommercial 1.0.0`，教材／插圖 SVG／語音素材採 `CC BY-NC-SA 4.0`；每個正式 HTML 頁面頁尾須明確標示雙軌非商授權聲明，任何商業使用須事前取得原作者書面同意。
 - **100% 原創版權紅線**：所有象形插圖 SVG、例詞圖卡、故事題幹與語音腳本一律原創，嚴禁直接搬運坊間正音班教材、出版社繪本插圖或受著作權保護之影音；嚴禁於程式碼內硬編碼本機絕對路徑（如 `G:\...`、`C:\Users\...`）、個人隱私或 API Key。
 - **可移植性與 CI 自動化**：全站連結與資源一律採相對路徑，確保零修改直上 GitHub Pages 子路徑及本機 `file://` 雙環境；由 `scripts/verify.mjs` 與 `.github/workflows/verify.yml` 自動攔截語法錯誤、非法難度鍵、CDN 殘留、絕對路徑洩漏、SVG `<defs>` 重複與 390px／56px 違規。
+- **資安與供應鏈紅線（詳見 `SECURITY.md`）**：
+  - **嚴格 CSP 與零行內腳本**：所有正式 HTML 頁面須宣告 `<meta http-equiv="Content-Security-Policy">`（強制 `default-src 'none'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`），禁止行內 `<script>`，從瀏覽器層保證零外傳與防 XSS。
+  - **本機儲存匯入防線**：`shared/storage.js` 的 `importBackupJson()` 必採鍵名白名單（僅限 `tw_el_*` 合法鍵）、容量／鍵數上限（256 KB／40 鍵／單鍵 64 KB）及 `JSON.parse` 過濾 `__proto__`／`constructor`／`prototype`，防止同源（`shaojuchiu.github.io`）`localStorage` 遭灌爆或原型污染。
+  - **PR 驗證沙箱與 SVG 安全掃描**：`scripts/verify.mjs` 執行資料檔前必靜態攔截 `__proto__`、`.constructor`、`eval`/`Function`、`require`/`child_process`/`process.*`，並以 `Object.create(null)`＋`vm.createContext(..., { codeGeneration: { strings: false, wasm: false } })`＋5 秒逾時隔離；全站 SVG 嚴禁 `<script>`、`<foreignObject>`、`on*=` 與 `javascript:`／外部 `xlink:href`。
+  - **CI 最小權限**：`.github/workflows/verify.yml` 須設定 `permissions: contents: read` 與 `persist-credentials: false`；長按 2 秒家長專區定位為防幼童誤觸護欄而非加密驗證。
 - **國際化開源文件待辦（`README.en.md`）**：後續補齊 `README.en.md` 時須特設 **「Adapt This Blueprint to Your Language」** 專節，說明如何替換 `assets/audio/` 短音包、向量筆順 JSON 與合法音節白名單，讓各國偏鄉教師可直接移植成日文假名、韓文拼字、泰語或本土母語離線學習站。

@@ -10,7 +10,19 @@
   var PREFIX = 'tw_el_';
   var LEVELS = ['standard', 'advanced'];
   var DEFAULT_VOICE = { zhVoiceURI: '', enVoiceURI: '', zhRate: 0.9, enRate: 0.85, preferRecordedAudio: true };
+  var MAX_BACKUP_BYTES = 262144; // 256 KB 上限，防同源 localStorage 配額耗盡 (DoS)
+  var MAX_BACKUP_KEYS = 40;
+  var MAX_VALUE_LEN = 65536;
+  var ALLOWED_KEY_RE = /^tw_el_(?:difficulty|voice_prefs|stars|dictation|[a-z0-9_]{1,32}_progress)$/;
+  var hasOwn = Object.prototype.hasOwnProperty;
   var mem = {};
+
+  function safeParse(raw) {
+    return JSON.parse(raw, function (key, val) {
+      if (key === '__proto__' || key === 'constructor' || key === 'prototype') return undefined;
+      return val;
+    });
+  }
 
   function lsGet(k) {
     try {
@@ -30,7 +42,7 @@
     var raw = lsGet(k);
     if (raw == null) return fallback;
     try {
-      var o = JSON.parse(raw);
+      var o = safeParse(raw);
       return o == null ? fallback : o;
     } catch (e) {
       return fallback;
@@ -68,13 +80,21 @@
     getVoicePrefs: function () {
       var o = readJson(K.voice, {});
       var out = {};
-      for (var k in DEFAULT_VOICE) out[k] = DEFAULT_VOICE[k];
-      if (o && typeof o === 'object') for (var j in DEFAULT_VOICE) if (typeof o[j] === typeof DEFAULT_VOICE[j]) out[j] = o[j];
+      for (var k in DEFAULT_VOICE) if (hasOwn.call(DEFAULT_VOICE, k)) out[k] = DEFAULT_VOICE[k];
+      if (o && typeof o === 'object') {
+        for (var j in DEFAULT_VOICE) {
+          if (hasOwn.call(DEFAULT_VOICE, j) && hasOwn.call(o, j) && typeof o[j] === typeof DEFAULT_VOICE[j]) out[j] = o[j];
+        }
+      }
       return out;
     },
     setVoicePrefs: function (patch) {
       var cur = api.getVoicePrefs();
-      if (patch && typeof patch === 'object') for (var k in patch) if (k in DEFAULT_VOICE) cur[k] = patch[k];
+      if (patch && typeof patch === 'object') {
+        for (var k in patch) {
+          if (hasOwn.call(patch, k) && hasOwn.call(DEFAULT_VOICE, k) && typeof patch[k] === typeof DEFAULT_VOICE[k]) cur[k] = patch[k];
+        }
+      }
       writeJson(K.voice, cur);
       return cur;
     },
@@ -130,16 +150,36 @@
     },
     importBackupJson: function (str) {
       try {
-        var o = JSON.parse(str);
-        if (!o || o.app !== 'tw-el' || !o.data || typeof o.data !== 'object') return { ok: false, count: 0 };
+        if (typeof str !== 'string' || str.length > MAX_BACKUP_BYTES) {
+          return { ok: false, count: 0, reason: '備份檔超過安全大小上限（256 KB）。' };
+        }
+        var o = safeParse(str);
+        if (!o || o.app !== 'tw-el' || !o.data || typeof o.data !== 'object' || Array.isArray(o.data)) {
+          return { ok: false, count: 0 };
+        }
+        var entries = Object.keys(o.data);
+        if (entries.length > MAX_BACKUP_KEYS) {
+          return { ok: false, count: 0, reason: '備份欄位數量超過上限。' };
+        }
         var n = 0;
-        Object.keys(o.data).forEach(function (k) {
-          if (k.indexOf(PREFIX) !== 0 || typeof o.data[k] !== 'string') return;
-          if (k === K.difficulty && !validLevel(o.data[k])) return;
-          lsSet(k, o.data[k]);
-          n++;
+        entries.forEach(function (k) {
+          var v = o.data[k];
+          if (!ALLOWED_KEY_RE.test(k) || typeof v !== 'string' || v.length > MAX_VALUE_LEN) return;
+          if (k === K.difficulty) {
+            if (!validLevel(v)) return;
+            lsSet(k, v);
+            n++;
+            return;
+          }
+          try {
+            var parsed = safeParse(v);
+            if (parsed == null || typeof parsed !== 'object') return;
+            if (k === K.dictation && !Array.isArray(parsed)) return;
+            lsSet(k, JSON.stringify(parsed));
+            n++;
+          } catch (e) {}
         });
-        return { ok: true, count: n };
+        return { ok: n > 0, count: n };
       } catch (e) {
         return { ok: false, count: 0 };
       }

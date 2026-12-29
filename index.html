@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
 <title>台灣國小互動學習網｜注音冒險島</title>
 <meta name="description" content="免費、免註冊、可離線的台灣國小 1–6 年級互動學習網，從小一注音先修開始。">
 <link rel="stylesheet" href="shared/design-system.css">
@@ -143,88 +144,6 @@
 
 <script src="shared/storage.js"></script>
 <script src="shared/speech-audio.js"></script>
-<script>
-(function () {
-  var ST = window.TW_EL_STORAGE;
-  var AU = window.TW_EL_AUDIO;
-  var link = document.getElementById('home-bopomofo-link');
-  var btns = document.querySelectorAll('.level-switch button');
-
-  function setUrlLevel(lv) {
-    try {
-      var u = new URL(window.location.href);
-      u.searchParams.set('level', lv);
-      window.history.replaceState(null, '', u.toString());
-    } catch (e) {}
-  }
-  function sync(overrideLv) {
-    var lv = overrideLv === 'advanced' || overrideLv === 'standard' ? overrideLv : ST.getDifficulty();
-    link.setAttribute('href', 'bopomofo/index.html?level=' + lv);
-    Array.prototype.forEach.call(btns, function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-level') === lv));
-    });
-  }
-  Array.prototype.forEach.call(btns, function (b) {
-    b.addEventListener('click', function () {
-      var raw = b.getAttribute('data-level');
-      var next = ST.setDifficulty(raw) || (raw === 'advanced' ? 'advanced' : 'standard');
-      setUrlLevel(next);
-      if (AU) AU.playClick();
-      sync(next);
-    });
-  });
-  sync();
-
-  /* 家長長按 2 秒 */
-  var gate = document.getElementById('home-parent-gate');
-  var panel = document.getElementById('home-parent-panel');
-  var timer = null;
-  function cancel() {
-    clearTimeout(timer);
-    timer = null;
-    gate.classList.remove('holding');
-  }
-  gate.addEventListener('pointerdown', function (e) {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    gate.classList.add('holding');
-    timer = setTimeout(function () {
-      cancel();
-      panel.hidden = false;
-      if (AU) AU.renderVoiceSelector(document.getElementById('home-voice-selector'));
-      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 2000);
-  });
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { gate.addEventListener(ev, cancel); });
-  gate.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-  document.getElementById('home-parent-close').addEventListener('click', function () { panel.hidden = true; });
-
-  var txt = document.getElementById('home-backup-text');
-  var msg = document.getElementById('home-backup-msg');
-  document.getElementById('home-export').addEventListener('click', function () {
-    var json = ST.exportBackupJson();
-    txt.value = json;
-    try {
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
-      a.download = 'tw-el-backup.json';
-      a.click();
-    } catch (e) {}
-    msg.textContent = '已匯出備份。';
-  });
-  document.getElementById('home-import').addEventListener('click', function () {
-    var r = ST.importBackupJson(txt.value);
-    msg.textContent = r.ok ? '已匯入 ' + r.count + ' 筆設定。' : '內容格式不對，請再貼一次。';
-    if (r.ok) {
-      var stored = null;
-      try { stored = window.localStorage.getItem('tw_el_difficulty'); } catch (e) {}
-      var importedLv = stored === 'advanced' || stored === 'standard' ? stored : ST.getDifficulty();
-      setUrlLevel(importedLv);
-      sync(importedLv);
-    }
-  });
-
-  if (AU) AU.init();
-})();
-</script>
+<script src="home.js"></script>
 </body>
 </html>
