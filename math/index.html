@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<title>國小低年級數學館 ‧ 分合、數線、時鐘與錢幣商店</title>
+<link rel="stylesheet" href="../shared/design-system.css">
+<link rel="stylesheet" href="math.css">
+</head>
+<body>
+<header class="mt-top" role="banner">
+  <a class="mt-btn mt-back" id="mt-back" href="../index.html" aria-label="回首頁">🏠<span class="mt-btn-label">首頁</span></a>
+  <div class="mt-stars" aria-live="polite" title="星星勳章">⭐ <b id="mt-star-count">0</b></div>
+  <div class="mt-diff" role="group" aria-label="難度切換">
+    <button type="button" class="mt-btn mt-diff-btn" data-level="standard" aria-pressed="true">🌱 一般</button>
+    <button type="button" class="mt-btn mt-diff-btn" data-level="advanced" aria-pressed="false">🚀 進階</button>
+  </div>
+  <button type="button" class="mt-btn mt-voice-btn" id="mt-voice-open" aria-label="人聲試聽與選擇">🔊<span class="mt-btn-label">人聲</span></button>
+</header>
+
+<nav class="mt-tabs" role="tablist" aria-label="國小低年級數學館分頁">
+  <button type="button" class="mt-btn mt-tab" role="tab" data-tab="bonds" aria-selected="true">🧱<span>分合</span></button>
+  <button type="button" class="mt-btn mt-tab" role="tab" data-tab="numberline" aria-selected="false">🐸<span>數線</span></button>
+  <button type="button" class="mt-btn mt-tab" role="tab" data-tab="clock" aria-selected="false">🕒<span>時鐘</span></button>
+  <button type="button" class="mt-btn mt-tab" role="tab" data-tab="coins" aria-selected="false">🪙<span>錢幣</span></button>
+  <button type="button" class="mt-btn mt-tab" role="tab" data-tab="quiz" aria-selected="false">🏆<span>闖關</span></button>
+</nav>
+
+<main class="mt-main" id="mt-main">
+  <div class="mt-toast" id="mt-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Tab 1：分合積木（十格陣） -->
+  <section class="mt-panel" id="panel-bonds" role="tabpanel" aria-label="分合積木與十格陣">
+    <div class="mt-mode-bar" role="group" aria-label="分合模式">
+      <button type="button" class="mt-btn mt-mode-btn" data-bond-mode="free" aria-pressed="true">🧱 自由玩積木</button>
+      <button type="button" class="mt-btn mt-mode-btn" data-bond-mode="challenge" aria-pressed="false">🎲 出題挑戰</button>
+    </div>
+    <article class="mt-card">
+      <p class="mt-tip" id="mt-bond-msg">點按左右積木按鈕，觀察十格陣裡一共有幾顆圓點！</p>
+      <div class="mt-bond-tree" id="mt-bond-tree">
+        <div class="mt-bond-node total" id="mt-bn-total">7</div>
+        <div class="mt-bond-lines" aria-hidden="true"><span></span><span></span></div>
+        <div class="mt-bond-pair">
+          <div class="mt-bond-node left" id="mt-bn-left">3</div>
+          <div class="mt-bond-node right" id="mt-bn-right">4</div>
+        </div>
+      </div>
+      <div class="mt-tenframes" id="mt-tenframes" aria-label="十格陣視覺圓點"></div>
+      <div class="mt-eq-bar" id="mt-bond-eq">3 + 4 = 7</div>
+
+      <!-- 自由模式控制 -->
+      <div id="mt-bond-free-ctrl">
+        <div class="mt-ctrl-grid">
+          <div class="mt-ctrl-col">
+            <span class="mt-ctrl-lbl">🟠 左邊積木</span>
+            <div class="mt-row mt-center-row">
+              <button type="button" class="mt-btn" id="mt-bl-minus" aria-label="左邊減1">➖</button>
+              <button type="button" class="mt-btn mt-primary" id="mt-bl-plus" aria-label="左邊加1">➕</button>
+            </div>
+          </div>
+          <div class="mt-ctrl-col">
+            <span class="mt-ctrl-lbl">🔵 右邊積木</span>
+            <div class="mt-row mt-center-row">
+              <button type="button" class="mt-btn" id="mt-br-minus" aria-label="右邊減1">➖</button>
+              <button type="button" class="mt-btn mt-accent" id="mt-br-plus" aria-label="右邊加1">➕</button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-row mt-center-row">
+          <button type="button" class="mt-btn mt-primary" id="mt-bond-speak">🔊 唸算式</button>
+          <button type="button" class="mt-btn" id="mt-bond-rand">🎲 換一組</button>
+        </div>
+      </div>
+
+      <!-- 挑戰模式控制 -->
+      <div id="mt-bond-chal-ctrl" hidden>
+        <div class="mt-row mt-center-row">
+          <button type="button" class="mt-btn" id="mt-bc-m1">➖ 1</button>
+          <span class="mt-ans-pill" id="mt-bc-val">0</span>
+          <button type="button" class="mt-btn" id="mt-bc-p1">➕ 1</button>
+          <button type="button" class="mt-btn" id="mt-bc-p5">➕ 5</button>
+        </div>
+        <div class="mt-row mt-center-row">
+          <button type="button" class="mt-btn mt-primary" id="mt-bc-check">✅ 檢查答案</button>
+          <button type="button" class="mt-btn mt-accent" id="mt-bc-next">➡️ 下一題</button>
+          <button type="button" class="mt-btn" id="mt-bc-speak">🔊 聽題目</button>
+        </div>
+        <p class="mt-tip mt-hint" id="mt-bc-fb" hidden></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- Tab 2：數線青蛙 -->
+  <section class="mt-panel" id="panel-numberline" role="tabpanel" aria-label="數線青蛙跳躍" hidden>
+    <div class="mt-mode-bar" role="group" aria-label="數線模式">
+      <button type="button" class="mt-btn mt-mode-btn" data-nl-mode="free" aria-pressed="true">🐸 自由跳跳看</button>
+      <button type="button" class="mt-btn mt-mode-btn" data-nl-mode="challenge" aria-pressed="false">🎲 算式挑戰</button>
+    </div>
+    <article class="mt-card">
+      <p class="mt-tip" id="mt-nl-msg">點下方按鈕讓小青蛙往前或往後跳！</p>
+      <div class="mt-eq-bar" id="mt-nl-eq">小青蛙現在在 5</div>
+      <div class="mt-nl-wrap" id="mt-nl-svg"></div>
+      <div class="mt-row mt-center-row" id="mt-nl-hops"></div>
+      <div class="mt-row mt-center-row">
+        <button type="button" class="mt-btn mt-primary" id="mt-nl-check" hidden>✅ 跳到了，檢查！</button>
+        <button type="button" class="mt-btn mt-accent" id="mt-nl-next" hidden>➡️ 下一題</button>
+        <button type="button" class="mt-btn" id="mt-nl-speak">🔊 聽聽看</button>
+        <button type="button" class="mt-btn" id="mt-nl-reset">🔄 回起點</button>
+      </div>
+      <p class="mt-tip mt-hint" id="mt-nl-fb" hidden></p>
+    </article>
+  </section>
+
+  <!-- Tab 3：互動時鐘 -->
+  <section class="mt-panel" id="panel-clock" role="tabpanel" aria-label="互動時鐘實驗室" hidden>
+    <div class="mt-mode-bar" role="group" aria-label="時鐘模式">
+      <button type="button" class="mt-btn mt-mode-btn" data-clk-mode="free" aria-pressed="true">🕒 自由轉時鐘</button>
+      <button type="button" class="mt-btn mt-mode-btn" data-clk-mode="challenge" aria-pressed="false">🎲 撥時間挑戰</button>
+    </div>
+    <article class="mt-card mt-center">
+      <p class="mt-tip" id="mt-clk-msg">用手指或滑鼠轉動分針，也可以按下方大按鈕調整時間！</p>
+      <div class="mt-clk-digital" id="mt-clk-digital">03 : 00</div>
+      <div class="mt-clock-wrap">
+        <canvas id="mt-clock-cv" width="300" height="300" data-drawable="true" aria-label="互動時鐘鐘面：可拖曳分針調整時間"></canvas>
+      </div>
+      <div class="mt-row mt-center-row">
+        <button type="button" class="mt-btn" data-clk-add="-60">-1時</button>
+        <button type="button" class="mt-btn" data-clk-add="60">+1時</button>
+        <button type="button" class="mt-btn" data-clk-add="-30">-30分</button>
+        <button type="button" class="mt-btn" data-clk-add="30">+30分</button>
+        <button type="button" class="mt-btn" data-clk-add="-5">-5分</button>
+        <button type="button" class="mt-btn" data-clk-add="5">+5分</button>
+      </div>
+      <div class="mt-row mt-center-row">
+        <button type="button" class="mt-btn mt-primary" id="mt-clk-speak">🔊 唸現在幾點</button>
+        <button type="button" class="mt-btn mt-primary" id="mt-clk-check" hidden>✅ 撥好了，檢查！</button>
+        <button type="button" class="mt-btn mt-accent" id="mt-clk-next" hidden>➡️ 下一題</button>
+      </div>
+      <p class="mt-tip mt-hint" id="mt-clk-fb" hidden></p>
+    </article>
+  </section>
+
+  <!-- Tab 4：錢幣商店 -->
+  <section class="mt-panel" id="panel-coins" role="tabpanel" aria-label="台灣錢幣商店" hidden>
+    <div class="mt-mode-bar" role="group" aria-label="錢幣模式">
+      <button type="button" class="mt-btn mt-mode-btn" data-coin-mode="free" aria-pressed="true">🪙 自由湊錢幣</button>
+      <button type="button" class="mt-btn mt-mode-btn" data-coin-mode="challenge" aria-pressed="false">🛒 小小店長挑戰</button>
+    </div>
+    <article class="mt-card">
+      <div class="mt-shop-box" id="mt-shop-box" hidden></div>
+      <p class="mt-tip" id="mt-coin-msg">點下方硬幣放入托盤，點托盤裡的硬幣可以拿回來！</p>
+      <div class="mt-eq-bar" id="mt-coin-total">托盤總計：0 元</div>
+      <div class="mt-tray" id="mt-tray" aria-label="硬幣托盤">
+        <span class="mt-tray-empty">托盤空空的，點下方硬幣放進來吧！</span>
+      </div>
+      <div class="mt-coin-bank" id="mt-coin-bank" role="group" aria-label="台灣硬幣按鈕"></div>
+      <div class="mt-row mt-center-row">
+        <button type="button" class="mt-btn mt-primary" id="mt-coin-speak">🔊 唸總金額</button>
+        <button type="button" class="mt-btn mt-primary" id="mt-coin-check" hidden>✅ 結帳檢查</button>
+        <button type="button" class="mt-btn mt-accent" id="mt-coin-next" hidden>➡️ 下一位客人</button>
+        <button type="button" class="mt-btn" id="mt-coin-clear">🧹 清空托盤</button>
+      </div>
+      <p class="mt-tip mt-hint" id="mt-coin-fb" hidden></p>
+    </article>
+  </section>
+
+  <!-- Tab 5：綜合挑戰（240 題） -->
+  <section class="mt-panel" id="panel-quiz" role="tabpanel" aria-label="數學綜合挑戰" hidden>
+    <div id="mt-quiz-menu" class="mt-quiz-menu"></div>
+    <article class="mt-card" id="mt-quiz-play" hidden>
+      <div class="mt-quiz-bar">
+        <button type="button" class="mt-btn" id="mt-quiz-quit" aria-label="回關卡選單">⬅️</button>
+        <div class="mt-dots" id="mt-quiz-dots" aria-label="護盾進度"></div>
+      </div>
+      <div class="mt-q-visual" id="mt-q-visual" hidden></div>
+      <div class="mt-q-prompt" id="mt-q-prompt"></div>
+      <div class="mt-row mt-center-row">
+        <button type="button" class="mt-btn mt-primary" id="mt-q-speak">🔊 聽題目</button>
+      </div>
+      <div class="mt-options" id="mt-q-options"></div>
+      <p class="mt-tip mt-hint" id="mt-q-hint" hidden></p>
+      <div class="mt-row mt-center-row"><button type="button" class="mt-btn mt-primary" id="mt-q-next" hidden>下一題 ➡️</button></div>
+    </article>
+    <article class="mt-card mt-center" id="mt-quiz-end" hidden>
+      <div class="mt-end-stars" id="mt-end-stars"></div>
+      <h2 id="mt-end-title">闖關成功！</h2>
+      <p class="mt-tip mt-end-prog" id="mt-end-prog"></p>
+      <div class="mt-row mt-center-row">
+        <button type="button" class="mt-btn mt-primary" id="mt-end-again">挑戰下一組新題 🔄</button>
+        <button type="button" class="mt-btn" id="mt-end-menu">🏆 選別的主題</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- 家長專區 -->
+  <section class="mt-panel mt-parent" id="panel-parent" data-parent-only="true" aria-label="家長專區" hidden>
+    <div class="mt-row mt-between">
+      <h2>👪 家長專區</h2>
+      <button type="button" class="mt-btn mt-primary" id="mt-parent-close">離開家長區</button>
+    </div>
+    <article class="mt-card">
+      <h3>4 大主題答對率熱力圖</h3>
+      <div class="mt-heat-grid" id="mt-heat-grid"></div>
+    </article>
+    <article class="mt-card">
+      <h3>人聲選擇與語速</h3>
+      <div id="mt-parent-voice"></div>
+    </article>
+    <article class="mt-card">
+      <h3>備份（tw_el_* 資料）</h3>
+      <div class="mt-row">
+        <button type="button" class="mt-btn mt-primary" id="mt-export">⬇️ 匯出 JSON</button>
+        <label class="mt-btn" for="mt-import-file">⬆️ 匯入 JSON</label>
+        <input type="file" id="mt-import-file" accept="application/json,.json" hidden>
+      </div>
+      <p class="mt-tip" id="mt-backup-msg"></p>
+    </article>
+  </section>
+</main>
+
+<div class="mt-gate">
+  <button type="button" class="mt-btn mt-gate-btn" id="mt-gate" aria-label="家長入口：請長按 2 秒">
+    <svg viewBox="0 0 44 44" class="mt-ring" aria-hidden="true"><circle class="mt-ring-bg" cx="22" cy="22" r="19"/><circle class="mt-ring-fg" id="mt-ring-fg" cx="22" cy="22" r="19"/></svg>
+    <span>👪</span>
+  </button>
+  <span class="mt-gate-tip">家長長按 2 秒</span>
+</div>
+
+<div class="mt-overlay" id="mt-voice-dlg" role="dialog" aria-modal="true" aria-label="人聲選擇" hidden>
+  <div class="mt-modal">
+    <h3>🔊 人聲選擇</h3>
+    <div id="mt-voice-box"></div>
+    <div class="mt-row"><button type="button" class="mt-btn mt-primary" id="mt-voice-close">完成</button></div>
+  </div>
+</div>
+
+<div class="mt-overlay" id="mt-rest" role="dialog" aria-modal="true" aria-label="護眼休息" hidden>
+  <div class="mt-modal mt-center">
+    <div class="mt-rest-emoji" aria-hidden="true">👀🌳</div>
+    <h2>小眼睛看遠方休息一下</h2>
+    <div class="mt-rest-count"><b id="mt-rest-sec">30</b> 秒</div>
+    <button type="button" class="mt-btn mt-primary" id="mt-rest-skip">我休息好了</button>
+  </div>
+</div>
+
+<footer class="mt-footer">
+  <p>程式碼：PolyForm Noncommercial 1.0.0 ｜ 教材、插圖與語音素材：CC BY-NC-SA 4.0</p>
+  <p>100% 離線可用、無廣告、免註冊之免費公益教育網站，任何商業使用須事先取得原作者書面同意。</p>
+</footer>
+
+<script src="../shared/storage.js"></script>
+<script src="../shared/speech-audio.js"></script>
+<script src="data/labs.js"></script>
+<script src="data/quizzes.js"></script>
+<script src="math.js"></script>
+</body>
+</html>

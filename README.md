@@ -5,14 +5,31 @@
 **免費、純前端、100% 離線可用、無廣告的國小互動學習與小一注音（ㄅㄆㄇ）無痛銜接平台**
 
 <p>
+  <strong><a href="https://shaojuchiu.github.io/tw-elementary-lab/">🚀 線上立即體驗（GitHub Pages）</a></strong> ｜ <a href="https://shaojuchiu.github.io/tw-elementary-lab/bopomofo/">注音冒險島</a> ｜ <a href="https://shaojuchiu.github.io/tw-elementary-lab/chinese/">低年級國語</a> ｜ <a href="https://shaojuchiu.github.io/tw-elementary-lab/math/">低年級數學</a>
+</p>
+
+<p>
   <code>小一注音 37 音先修</code> · <code>100% 離線（file://）</code> · <code>平板手機大觸控（56px+）</code> · <code>零外部 CDN</code> · <code>護眼短回合</code> · <code>UN SDG 4 &amp; SDG 10</code>
 </p>
 
 <p>
-  姊妹專案（7–12 年級完全中學全 16 科）：<a href="https://github.com/Shaojuchiu/tw-highschool-lab"><strong>tw-highschool-lab</strong></a>（共同組成 K–12 十二年一貫免費公益教育生態系）
+  姊妹專案（7–12 年級完全中學全 16 科）：<a href="https://shaojuchiu.github.io/tw-highschool-lab/"><strong>線上體驗</strong></a> · <a href="https://github.com/Shaojuchiu/tw-highschool-lab"><strong>GitHub Repo（tw-highschool-lab）</strong></a>（共同組成 K–12 十二年一貫免費公益教育生態系）
 </p>
 
 </div>
+
+---
+
+## 線上直接試用＆快速開始（免安裝、免註冊）
+
+- **線上直接開啟**：點選 **[https://shaojuchiu.github.io/tw-elementary-lab/](https://shaojuchiu.github.io/tw-elementary-lab/)** 即可在手機、平板或電腦瀏覽器使用（Windows 推薦使用 Microsoft Edge 以享有自然人聲）。
+- **100% 離線使用**：下載本專案 ZIP 解壓後，直接雙擊 [`index.html`](./index.html)（`file://` 協議）即可完全離線操作，零網路依賴。
+
+| 狀態 | 學習館別 | 線上直達連結 | 本機路徑 | 內容亮點 |
+| :---: | :--- | :--- | :--- | :--- |
+| ✅ 已上線 | **小一注音冒險島** | [線上體驗](https://shaojuchiu.github.io/tw-elementary-lab/bopomofo/) | [`bopomofo/`](./bopomofo/index.html) | 37 音真人發音牆、教育部向量描紅 Canvas、285 組三拼樂高機、280 題四大魔王盲聽 |
+| ✅ 已上線 | **國小低年級國語** | [線上體驗](https://shaojuchiu.github.io/tw-elementary-lab/chinese/) | [`chinese/`](./chinese/index.html) | 12 課原創生活課文、68 字筆順描紅、24 組句型造句檢核、200 題跨課總複習 |
+| ✅ 已上線 | **國小低年級數學** | [線上體驗](https://shaojuchiu.github.io/tw-elementary-lab/math/) | [`math/`](./math/index.html) | 10／20 分合十格陣、數線青蛙加減、互動時鐘 Canvas、台灣錢幣商店、240 題綜合挑戰 |
 
 ---
 
@@ -39,7 +56,7 @@
 
 ### Phase 2：國小低年級（1–2 年級）
 - [x] 低年級國語（仿南一／康軒／翰林 12 課原創生活課文、68 字 Arphic PL 標準筆順描紅 Canvas、24 組照樣寫短語／句型互動造句、60 課後隨堂題＋12 部首家族＋200 題跨課總複習）
-- [ ] 低年級數學（10 以內合成分解、數線加減、互動時鐘與認識台灣錢幣 Canvas）
+- [x] 低年級數學（10／20 以內分合十格陣、數線青蛙加減、互動時鐘 Canvas、台灣錢幣商店與 240 題綜合挑戰）
 
 ### Phase 3：國小中高年級（3–6 年級）＆小升國銜接＆國際多語移植
 - [ ] 視覺化九九乘法／分數面積／立體展開圖實驗室、國小自然與 **Phonics 自然發音英文（獨立英文自然人聲選擇器、慢速跟讀、區分字母名與 Phonics 發音）**
