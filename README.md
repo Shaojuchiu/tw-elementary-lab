@@ -5,7 +5,7 @@
 **免費、純前端、100% 離線可用、無廣告的國小互動學習與小一注音（ㄅㄆㄇ）無痛銜接平台**
 
 <p>
-  <strong><a href="https://shaojuchiu.github.io/tw-elementary-lab/">🚀 線上立即體驗（GitHub Pages）</a></strong> ｜ <a href="https://shaojuchiu.github.io/tw-elementary-lab/bopomofo/">注音冒險島</a> ｜ <a href="https://shaojuchiu.github.io/tw-elementary-lab/chinese/">低年級國語</a> ｜ <a href="https://shaojuchiu.github.io/tw-elementary-lab/math/">低年級數學</a>
+  <strong><a href="https://shaojuchiu.github.io/tw-elementary-lab/">🚀 線上立即體驗（GitHub Pages）</a></strong> ｜ <a href="https://shaojuchiu.github.io/tw-elementary-lab/bopomofo/">注音冒險島</a> ｜ <a href="https://shaojuchiu.github.io/tw-elementary-lab/chinese/">低年級國語</a> ｜ <a href="https://shaojuchiu.github.io/tw-elementary-lab/math/">低年級數學</a> ｜ <a href="https://shaojuchiu.github.io/tw-elementary-lab/math-upper/">中高年級數學</a>
 </p>
 
 <p>
@@ -30,6 +30,7 @@
 | ✅ 已上線 | **小一注音冒險島** | [線上體驗](https://shaojuchiu.github.io/tw-elementary-lab/bopomofo/) | [`bopomofo/`](./bopomofo/index.html) | 37 音真人發音牆、教育部向量描紅 Canvas、285 組三拼樂高機、280 題四大魔王盲聽 |
 | ✅ 已上線 | **國小低年級國語** | [線上體驗](https://shaojuchiu.github.io/tw-elementary-lab/chinese/) | [`chinese/`](./chinese/index.html) | 12 課原創生活課文、68 字筆順描紅、24 組句型造句檢核、200 題跨課總複習 |
 | ✅ 已上線 | **國小低年級數學** | [線上體驗](https://shaojuchiu.github.io/tw-elementary-lab/math/) | [`math/`](./math/index.html) | 10／20 分合十格陣、數線青蛙加減、互動時鐘 Canvas、台灣錢幣商店、240 題綜合挑戰 |
+| ✅ 已上線 | **國小中高年級數學** | [線上體驗](https://shaojuchiu.github.io/tw-elementary-lab/math-upper/) | [`math-upper/`](./math-upper/index.html) | 九九乘法面積矩陣、分數面積切割、互動量角器 Canvas、正方體 11 種展開圖、小六 `juniorBridge` 天平方程式、240 題綜合挑戰 |
 
 ---
 
@@ -59,8 +60,9 @@
 - [x] 低年級數學（10／20 以內分合十格陣、數線青蛙加減、互動時鐘 Canvas、台灣錢幣商店與 240 題綜合挑戰）
 
 ### Phase 3：國小中高年級（3–6 年級）＆小升國銜接＆國際多語移植
-- [ ] 視覺化九九乘法／分數面積／立體展開圖實驗室、國小自然與 **Phonics 自然發音英文（獨立英文自然人聲選擇器、慢速跟讀、區分字母名與 Phonics 發音）**
-- [ ] `juniorBridge` 直通 [tw-highschool-lab 國中部](https://shaojuchiu.github.io/tw-highschool-lab/junior/)，貫通 **K–12 十二年一貫**！
+- [x] 國小中高年級數學（九九乘法面積矩陣、分數面積切割、互動量角器 Canvas、正方體 11 種展開圖、小六 `juniorBridge` 天平方程式與 240 題綜合挑戰）
+- [ ] 國小自然與 **Phonics 自然發音英文（獨立英文自然人聲選擇器、慢速跟讀、區分字母名與 Phonics 發音）**
+- [x] `juniorBridge` 數學先修直通 [tw-highschool-lab 國中部](https://shaojuchiu.github.io/tw-highschool-lab/junior/math/index.html?level=basic)，貫通 **K–12 十二年一貫**！
 - [ ] 補齊 **`README.en.md`**，特設 **「Adapt This Blueprint to Your Language（移植到其他語系）」** 專節：說明如何替換 `assets/audio/` 短音包＋向量筆順 JSON＋合法音節白名單，讓各國偏鄉教師直接改造成日文假名、韓文字母（Hangul）、泰語或本土母語離線啟蒙學習站。
 
 ---

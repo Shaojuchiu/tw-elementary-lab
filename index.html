@@ -21,6 +21,8 @@
   .soon-card h3, .open-card h3 { margin: 2px 0 0; font-size: 20px; }
   .soon-card p, .open-card p { margin: 0; font-size: 16px; color: var(--c-ink-soft); }
   .open-card .cta { margin-top: auto; align-self: flex-start; }
+  .card-cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+  .card-cta-row .btn { font-size: 16px; padding: 8px 14px; }
   .card-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .soon-tag { display: inline-block; padding: 2px 12px; border-radius: 999px; background: var(--c-yellow); border: 2px solid var(--c-border); font-weight: 700; font-size: 14px; }
   .grade-tag { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #fff; border: 2px solid var(--c-border); font-weight: 700; font-size: 14px; color: var(--c-ink); }
@@ -91,12 +93,15 @@
         <p>生字筆順、部首造詞、句型練習與短文閱讀。</p>
         <span class="btn btn-primary cta" data-child-touch>出發練習</span>
       </a>
-      <a class="card open-card" id="home-math-link" href="math/index.html" style="--sub-color:#2f7fd6">
-        <div class="card-tags"><span class="soon-tag" style="background:var(--c-green);color:#fff">低年級已開放</span><span class="grade-tag">1–6 年級</span></div>
+      <div class="card open-card" style="--sub-color:#2f7fd6">
+        <div class="card-tags"><span class="soon-tag" style="background:var(--c-green);color:#fff">1–6 年級全開放</span><span class="grade-tag">1–6 年級</span></div>
         <h3>數學</h3>
-        <p>合成分解、數線、時鐘錢幣、九九乘法與分數面積。</p>
-        <span class="btn btn-primary cta" data-child-touch>出發練習</span>
-      </a>
+        <p>合成分解、數線、時鐘錢幣、九九乘法、分數面積與立體展開圖。</p>
+        <div class="card-cta-row">
+          <a class="btn btn-primary" id="home-math-link" href="math/index.html" data-child-touch>低年級 1–2 年級</a>
+          <a class="btn btn-green" id="home-math-upper-link" href="math-upper/index.html" data-child-touch>中高年級 3–6 年級</a>
+        </div>
+      </div>
       <div class="card soon-card" style="--sub-color:#8b5cf6" aria-disabled="true">
         <div class="card-tags"><span class="soon-tag">準備中</span><span class="grade-tag">1–6 年級</span></div>
         <h3>英語</h3>
@@ -112,11 +117,12 @@
         <h3>社會</h3>
         <p>家鄉探索、台灣地圖、歷史故事與生活公民素養。</p>
       </div>
-      <div class="card soon-card" style="--sub-color:#3b7a75" aria-disabled="true">
-        <div class="card-tags"><span class="soon-tag">預計上線</span><span class="grade-tag">小六進階</span></div>
+      <a class="card open-card" id="home-bridge-link" href="math-upper/index.html#bridge" style="--sub-color:#3b7a75">
+        <div class="card-tags"><span class="soon-tag" style="background:var(--c-green);color:#fff">數學先修已開放</span><span class="grade-tag">小六進階</span></div>
         <h3>六年級銜接國中</h3>
         <p>進階模式串接 tw-highschool-lab 國中先修，貫通 K–12。</p>
-      </div>
+        <span class="btn btn-primary cta" data-child-touch>前往銜接</span>
+      </a>
     </div>
 
     <div class="gate-wrap">

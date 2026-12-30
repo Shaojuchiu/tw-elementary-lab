@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<title>國小中高年級數學館 ‧ 乘法矩陣、分數、量角器與小六先修</title>
+<link rel="stylesheet" href="../shared/design-system.css">
+<link rel="stylesheet" href="math-upper.css">
+</head>
+<body>
+<header class="mu-top" role="banner">
+  <a class="mu-btn mu-back" id="mu-back" href="../index.html" aria-label="回首頁">🏠<span class="mu-btn-label">首頁</span></a>
+  <a class="mu-btn mu-low" id="mu-low-link" href="../math/index.html" aria-label="切換至低年級數學館">🧸<span class="mu-btn-label">低年級</span></a>
+  <div class="mu-stars" aria-live="polite" title="星星勳章">⭐ <b id="mu-star-count">0</b></div>
+  <div class="mu-diff" role="group" aria-label="難度切換">
+    <button type="button" class="mu-btn mu-diff-btn" data-level="standard" aria-pressed="true">🌱 一般</button>
+    <button type="button" class="mu-btn mu-diff-btn" data-level="advanced" aria-pressed="false">🚀 進階</button>
+  </div>
+  <button type="button" class="mu-btn mu-voice-btn" id="mu-voice-open" aria-label="人聲試聽與選擇">🔊<span class="mu-btn-label">人聲</span></button>
+</header>
+
+<nav class="mu-tabs" role="tablist" aria-label="中高年級數學館分頁">
+  <button type="button" class="mu-btn mu-tab" role="tab" data-tab="mult" aria-selected="true">✖️<span>乘法</span></button>
+  <button type="button" class="mu-btn mu-tab" role="tab" data-tab="fraction" aria-selected="false">🍕<span>分數</span></button>
+  <button type="button" class="mu-btn mu-tab" role="tab" data-tab="geometry" aria-selected="false">📐<span>幾何</span></button>
+  <button type="button" class="mu-btn mu-tab" role="tab" data-tab="bridge" aria-selected="false">⚖️<span>先修</span></button>
+  <button type="button" class="mu-btn mu-tab" role="tab" data-tab="quiz" aria-selected="false">🏆<span>闖關</span></button>
+</nav>
+
+<main class="mu-main" id="mu-main">
+  <div class="mu-toast" id="mu-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Tab 1：九九乘法面積矩陣 -->
+  <section class="mu-panel" id="panel-mult" role="tabpanel" aria-label="九九乘法面積矩陣">
+    <div class="mu-mode-bar" role="group" aria-label="乘法模式">
+      <button type="button" class="mu-btn mu-mode-btn" data-mult-mode="free" aria-pressed="true">🧱 自由排矩陣</button>
+      <button type="button" class="mu-btn mu-mode-btn" data-mult-mode="challenge" aria-pressed="false">🎲 面積挑戰</button>
+    </div>
+    <article class="mu-card">
+      <p class="mu-tip" id="mu-mult-msg">調整直排與橫排數量，看看矩形面積格子怎麼算出積！</p>
+      <div class="mu-eq-bar" id="mu-mult-eq">4 × 6 = 24</div>
+      <p class="mu-sub-tip" id="mu-mult-split" hidden></p>
+      <div class="mu-grid-wrap" id="mu-mult-grid" aria-label="乘法面積方格矩陣"></div>
+
+      <div id="mu-mult-free">
+        <div class="mu-ctrl-grid">
+          <div class="mu-ctrl-col">
+            <span class="mu-ctrl-lbl">直排數（列）：<b id="mu-ma-val">4</b></span>
+            <div class="mu-row mu-center-row">
+              <button type="button" class="mu-btn" id="mu-ma-minus" aria-label="列數減1">➖</button>
+              <button type="button" class="mu-btn mu-primary" id="mu-ma-plus" aria-label="列數加1">➕</button>
+            </div>
+          </div>
+          <div class="mu-ctrl-col">
+            <span class="mu-ctrl-lbl">橫排數（欄）：<b id="mu-mb-val">6</b></span>
+            <div class="mu-row mu-center-row">
+              <button type="button" class="mu-btn" id="mu-mb-minus" aria-label="欄數減1">➖</button>
+              <button type="button" class="mu-btn mu-accent" id="mu-mb-plus" aria-label="欄數加1">➕</button>
+            </div>
+          </div>
+        </div>
+        <div class="mu-row mu-center-row">
+          <button type="button" class="mu-btn mu-primary" id="mu-mult-speak">🔊 唸算式</button>
+          <button type="button" class="mu-btn" id="mu-mult-rand">🎲 隨機矩陣</button>
+        </div>
+      </div>
+
+      <div id="mu-mult-chal" hidden>
+        <div class="mu-row mu-center-row">
+          <button type="button" class="mu-btn" id="mu-mc-m10">-10</button>
+          <button type="button" class="mu-btn" id="mu-mc-m1">-1</button>
+          <span class="mu-ans-pill" id="mu-mc-val">0</span>
+          <button type="button" class="mu-btn" id="mu-mc-p1">+1</button>
+          <button type="button" class="mu-btn" id="mu-mc-p10">+10</button>
+        </div>
+        <div class="mu-row mu-center-row">
+          <button type="button" class="mu-btn mu-primary" id="mu-mc-check">✅ 檢查答案</button>
+          <button type="button" class="mu-btn mu-accent" id="mu-mc-next">➡️ 下一題</button>
+          <button type="button" class="mu-btn" id="mu-mc-speak">🔊 聽題目</button>
+        </div>
+        <p class="mu-tip mu-hint" id="mu-mc-fb" hidden></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- Tab 2：分數面積切割 -->
+  <section class="mu-panel" id="panel-fraction" role="tabpanel" aria-label="分數面積切割" hidden>
+    <div class="mu-mode-bar" role="group" aria-label="分數模式">
+      <button type="button" class="mu-btn mu-mode-btn" data-frac-mode="free" aria-pressed="true">✂️ 自由切分數</button>
+      <button type="button" class="mu-btn mu-mode-btn" data-frac-mode="challenge" aria-pressed="false">🎲 分數挑戰</button>
+    </div>
+    <article class="mu-card mu-center">
+      <div class="mu-row mu-center-row" role="group" aria-label="圖形切換">
+        <button type="button" class="mu-btn" data-frac-view="pie" aria-pressed="true">🍕 圓餅圖</button>
+        <button type="button" class="mu-btn" data-frac-view="bar" aria-pressed="false">🍫 長條圖</button>
+      </div>
+      <p class="mu-tip" id="mu-frac-msg">點選切片即可著色，也可以調整分母看看等值分數！</p>
+      <div class="mu-eq-bar" id="mu-frac-eq">1 / 2</div>
+      <div class="mu-frac-stage" id="mu-frac-stage"></div>
+
+      <div id="mu-frac-free">
+        <div class="mu-ctrl-grid">
+          <div class="mu-ctrl-col">
+            <span class="mu-ctrl-lbl">分子（塗色）：<b id="mu-fn-val">1</b></span>
+            <div class="mu-row mu-center-row">
+              <button type="button" class="mu-btn" id="mu-fn-minus" aria-label="分子減1">➖</button>
+              <button type="button" class="mu-btn mu-primary" id="mu-fn-plus" aria-label="分子加1">➕</button>
+            </div>
+          </div>
+          <div class="mu-ctrl-col">
+            <span class="mu-ctrl-lbl">分母（總份數）：<b id="mu-fd-val">2</b></span>
+            <div class="mu-row mu-center-row">
+              <button type="button" class="mu-btn" id="mu-fd-minus" aria-label="分母減1">➖</button>
+              <button type="button" class="mu-btn mu-accent" id="mu-fd-plus" aria-label="分母加1">➕</button>
+            </div>
+          </div>
+        </div>
+        <div class="mu-equiv-box" id="mu-frac-equiv"></div>
+        <div class="mu-row mu-center-row">
+          <button type="button" class="mu-btn mu-primary" id="mu-frac-speak">🔊 唸分數</button>
+        </div>
+      </div>
+
+      <div id="mu-frac-chal" hidden>
+        <div class="mu-row mu-center-row">
+          <button type="button" class="mu-btn mu-primary" id="mu-fc-check">✅ 檢查塗色</button>
+          <button type="button" class="mu-btn mu-accent" id="mu-fc-next">➡️ 下一題</button>
+          <button type="button" class="mu-btn" id="mu-fc-clear">🧹 清除著色</button>
+        </div>
+        <p class="mu-tip mu-hint" id="mu-fc-fb" hidden></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- Tab 3：幾何（互動量角器 ＋ 正方體 11 種展開圖） -->
+  <section class="mu-panel" id="panel-geometry" role="tabpanel" aria-label="幾何量角器與展開圖" hidden>
+    <div class="mu-mode-bar" role="group" aria-label="幾何子工具">
+      <button type="button" class="mu-btn mu-mode-btn" data-geo-sub="angle" aria-pressed="true">📐 互動量角器</button>
+      <button type="button" class="mu-btn mu-mode-btn" data-geo-sub="net" aria-pressed="false">📦 正方體展開圖</button>
+    </div>
+
+    <!-- 子模式 1：互動量角器 -->
+    <article class="mu-card mu-center" id="geo-sub-angle">
+      <div class="mu-row mu-center-row">
+        <button type="button" class="mu-btn" data-ang-mode="free" aria-pressed="true">📐 自由量角</button>
+        <button type="button" class="mu-btn" data-ang-mode="challenge" aria-pressed="false">🎲 撥角挑戰</button>
+      </div>
+      <p class="mu-tip" id="mu-ang-msg">用手指或滑鼠拖曳藍色射線，或按下方按鈕調整角度！</p>
+      <div class="mu-eq-bar" id="mu-ang-read">60°（銳角）</div>
+      <div class="mu-canvas-wrap">
+        <canvas id="mu-ang-cv" width="300" height="300" data-drawable="true" aria-label="互動量角器畫布：可拖曳射線調整角度"></canvas>
+      </div>
+      <div class="mu-row mu-center-row">
+        <button type="button" class="mu-btn" data-ang-add="-15">-15°</button>
+        <button type="button" class="mu-btn" data-ang-add="15">+15°</button>
+        <button type="button" class="mu-btn" data-ang-add="-5">-5°</button>
+        <button type="button" class="mu-btn" data-ang-add="5">+5°</button>
+        <button type="button" class="mu-btn" data-ang-add="-1">-1°</button>
+        <button type="button" class="mu-btn" data-ang-add="1">+1°</button>
+      </div>
+      <div class="mu-row mu-center-row">
+        <button type="button" class="mu-btn mu-primary" id="mu-ang-speak">🔊 唸角度</button>
+        <button type="button" class="mu-btn mu-primary" id="mu-ang-check" hidden>✅ 撥好了，檢查！</button>
+        <button type="button" class="mu-btn mu-accent" id="mu-ang-next" hidden>➡️ 下一題</button>
+      </div>
+      <p class="mu-tip mu-hint" id="mu-ang-fb" hidden></p>
+    </article>
+
+    <!-- 子模式 2：正方體展開圖 -->
+    <article class="mu-card mu-center" id="geo-sub-net" hidden>
+      <div class="mu-row mu-center-row">
+        <button type="button" class="mu-btn" data-net-mode="explore" aria-pressed="true">🔍 探索 16 種展開圖</button>
+        <button type="button" class="mu-btn" data-net-mode="quiz" aria-pressed="false">🎲 能不能摺成正方體？</button>
+      </div>
+      <p class="mu-tip" id="mu-net-msg">觀察 6 個正方形的排列，找找哪 3 對會變成彼此的對面！</p>
+      <div class="mu-net-svg" id="mu-net-svg"></div>
+      <div id="mu-net-explore">
+        <p class="mu-tip" id="mu-net-info"></p>
+        <div class="mu-row mu-center-row">
+          <button type="button" class="mu-btn" id="mu-net-prev">⬅️ 上一個</button>
+          <button type="button" class="mu-btn mu-primary" id="mu-net-pairs" aria-pressed="true">🎨 顯示對面配色</button>
+          <button type="button" class="mu-btn" id="mu-net-next">下一個 ➡️</button>
+        </div>
+      </div>
+      <div id="mu-net-quiz" hidden>
+        <div class="mu-row mu-center-row">
+          <button type="button" class="mu-btn mu-accent" id="mu-nq-yes">✅ 可以摺成正方體</button>
+          <button type="button" class="mu-btn" id="mu-nq-no">🧩 沒辦法摺成正方體</button>
+        </div>
+        <p class="mu-tip mu-hint" id="mu-nq-fb" hidden></p>
+        <div class="mu-row mu-center-row"><button type="button" class="mu-btn mu-primary" id="mu-nq-next" hidden>➡️ 下一張展開圖</button></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Tab 4：小六先修 juniorBridge -->
+  <section class="mu-panel" id="panel-bridge" role="tabpanel" aria-label="小六先修天平方程式與國中銜接" hidden>
+    <article class="mu-card mu-center">
+      <h2>⚖️ 小六先修：天平解未知數 x</h2>
+      <p class="mu-tip" id="mu-br-msg">天平兩邊做一樣的加減乘除，就能保持平衡並找出 x！</p>
+      <div class="mu-eq-bar" id="mu-br-eq">x + 4 = 11</div>
+      <div class="mu-scale-svg" id="mu-br-svg"></div>
+      <div class="mu-row mu-center-row" id="mu-br-ops"></div>
+      <div class="mu-br-steps" id="mu-br-steps"></div>
+      <p class="mu-tip mu-hint" id="mu-br-fb" hidden></p>
+      <div class="mu-row mu-center-row">
+        <button type="button" class="mu-btn" id="mu-br-reset">🔄 重解這題</button>
+        <button type="button" class="mu-btn mu-accent" id="mu-br-next">➡️ 下一題</button>
+        <button type="button" class="mu-btn" id="mu-br-speak">🔊 聽提示</button>
+      </div>
+    </article>
+
+    <article class="mu-card mu-junior-bridge">
+      <h3>🌉 準備升國中了嗎？銜接國中部先修</h3>
+      <p>已完成小六分數、幾何與未知數先修的小朋友，可以免費前往姊妹公益專案「台灣國高中互動實驗室」預習國一數學基礎（需連線開啟外部 GitHub Pages 頁面）。</p>
+      <a class="mu-btn mu-primary" href="https://shaojuchiu.github.io/tw-highschool-lab/junior/math/index.html?level=basic" target="_blank" rel="noopener noreferrer">🚀 前往國中數學先修館</a>
+    </article>
+  </section>
+
+  <!-- Tab 5：240 題綜合闖關 -->
+  <section class="mu-panel" id="panel-quiz" role="tabpanel" aria-label="中高年級數學綜合闖關" hidden>
+    <div id="mu-quiz-menu" class="mu-quiz-menu"></div>
+    <article class="mu-card" id="mu-quiz-play" hidden>
+      <div class="mu-quiz-bar">
+        <button type="button" class="mu-btn" id="mu-quiz-quit" aria-label="回關卡選單">⬅️</button>
+        <div class="mu-dots" id="mu-quiz-dots" aria-label="護盾進度"></div>
+      </div>
+      <div class="mu-q-visual" id="mu-q-visual" hidden></div>
+      <div class="mu-q-prompt" id="mu-q-prompt"></div>
+      <div class="mu-row mu-center-row">
+        <button type="button" class="mu-btn mu-primary" id="mu-q-speak">🔊 聽題目</button>
+      </div>
+      <div class="mu-options" id="mu-q-options"></div>
+      <p class="mu-tip mu-hint" id="mu-q-hint" hidden></p>
+      <div class="mu-row mu-center-row"><button type="button" class="mu-btn mu-primary" id="mu-q-next" hidden>下一題 ➡️</button></div>
+    </article>
+    <article class="mu-card mu-center" id="mu-quiz-end" hidden>
+      <div class="mu-end-stars" id="mu-end-stars"></div>
+      <h2 id="mu-end-title">闖關成功！</h2>
+      <p class="mu-tip mu-end-prog" id="mu-end-prog"></p>
+      <div class="mu-row mu-center-row">
+        <button type="button" class="mu-btn mu-primary" id="mu-end-again">挑戰下一組新題 🔄</button>
+        <button type="button" class="mu-btn" id="mu-end-menu">🏆 選別的主題</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- 家長專區 -->
+  <section class="mu-panel mu-parent" id="panel-parent" data-parent-only="true" aria-label="家長專區" hidden>
+    <div class="mu-row mu-between">
+      <h2>👪 家長專區</h2>
+      <button type="button" class="mu-btn mu-primary" id="mu-parent-close">離開家長區</button>
+    </div>
+    <article class="mu-card">
+      <h3>4 大主題答對率熱力圖</h3>
+      <div class="mu-heat-grid" id="mu-heat-grid"></div>
+    </article>
+    <article class="mu-card">
+      <h3>人聲選擇與語速</h3>
+      <div id="mu-parent-voice"></div>
+    </article>
+    <article class="mu-card">
+      <h3>備份（tw_el_* 資料）</h3>
+      <div class="mu-row">
+        <button type="button" class="mu-btn mu-primary" id="mu-export">⬇️ 匯出 JSON</button>
+        <label class="mu-btn" for="mu-import-file">⬆️ 匯入 JSON</label>
+        <input type="file" id="mu-import-file" accept="application/json,.json" hidden>
+      </div>
+      <p class="mu-tip" id="mu-backup-msg"></p>
+    </article>
+  </section>
+</main>
+
+<div class="mu-gate">
+  <button type="button" class="mu-btn mu-gate-btn" id="mu-gate" aria-label="家長入口：請長按 2 秒">
+    <svg viewBox="0 0 44 44" class="mu-ring" aria-hidden="true"><circle class="mu-ring-bg" cx="22" cy="22" r="19"/><circle class="mu-ring-fg" id="mu-ring-fg" cx="22" cy="22" r="19"/></svg>
+    <span>👪</span>
+  </button>
+  <span class="mu-gate-tip">家長長按 2 秒</span>
+</div>
+
+<div class="mu-overlay" id="mu-voice-dlg" role="dialog" aria-modal="true" aria-label="人聲選擇" hidden>
+  <div class="mu-modal">
+    <h3>🔊 人聲選擇</h3>
+    <div id="mu-voice-box"></div>
+    <div class="mu-row"><button type="button" class="mu-btn mu-primary" id="mu-voice-close">完成</button></div>
+  </div>
+</div>
+
+<div class="mu-overlay" id="mu-rest" role="dialog" aria-modal="true" aria-label="護眼休息" hidden>
+  <div class="mu-modal mu-center">
+    <div class="mu-rest-emoji" aria-hidden="true">👀🌳</div>
+    <h2>小眼睛看遠方休息一下</h2>
+    <div class="mu-rest-count"><b id="mu-rest-sec">30</b> 秒</div>
+    <button type="button" class="mu-btn mu-primary" id="mu-rest-skip">我休息好了</button>
+  </div>
+</div>
+
+<footer class="mu-footer">
+  <p>程式碼：PolyForm Noncommercial 1.0.0 ｜ 教材、插圖與語音素材：CC BY-NC-SA 4.0</p>
+  <p>100% 離線可用、無廣告、免註冊之免費公益教育網站，任何商業使用須事先取得原作者書面同意。</p>
+</footer>
+
+<script src="../shared/storage.js"></script>
+<script src="../shared/speech-audio.js"></script>
+<script src="data/labs.js"></script>
+<script src="data/quizzes.js"></script>
+<script src="math-upper.js"></script>
+</body>
+</html>

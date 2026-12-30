@@ -1,0 +1,160 @@
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; }
+body {
+  font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+  background: #f5f7ff; color: #243042; font-size: 18px; line-height: 1.5;
+  padding-bottom: 96px;
+}
+h2, h3 { margin: 6px 0; }
+
+/* 按鈕 */
+.mu-btn {
+  min-width: 56px; min-height: 56px; padding: 8px 14px;
+  border: 3px solid #5c85d6; border-radius: 18px; background: #fff;
+  font: inherit; font-weight: 700; color: #243042; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  text-decoration: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform .1s;
+}
+.mu-btn:active { transform: scale(.95); }
+.mu-btn:focus-visible { outline: 4px solid #f59e0b; outline-offset: 2px; }
+.mu-primary { background: #ffd166; border-color: #e09a1a; }
+.mu-accent { background: #9be7a8; border-color: #3da35d; }
+.mu-btn[aria-pressed="true"], .mu-tab[aria-selected="true"] { background: #ffd166; border-color: #d98c16; }
+
+/* 頂部與 5 分頁 */
+.mu-top {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 8px; background: #dbe7ff; position: sticky; top: 0; z-index: 20;
+}
+.mu-stars { font-size: 20px; font-weight: 800; padding: 0 4px; min-height: 56px; display: flex; align-items: center; }
+.mu-diff { display: flex; gap: 6px; flex: 1 1 auto; justify-content: center; }
+.mu-diff-btn { flex: 1 1 0; max-width: 128px; padding: 6px 8px; }
+.mu-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 8px 6px; max-width: 760px; margin: 0 auto; }
+.mu-tab { flex-direction: column; gap: 0; padding: 4px 2px; font-size: 13px; line-height: 1.2; min-width: 56px; }
+.mu-tab span { font-size: 13px; }
+
+.mu-main { padding: 4px 10px 8px; max-width: 760px; margin: 0 auto; }
+.mu-panel { min-width: 0; }
+.mu-card { background: #fff; border-radius: 22px; border: 3px solid #cddcf8; padding: 12px; margin: 10px 0; min-width: 0; }
+.mu-center { text-align: center; }
+.mu-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.mu-center-row { justify-content: center; }
+.mu-between { justify-content: space-between; }
+.mu-mode-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 6px 0; }
+.mu-mode-btn { font-size: 16px; padding: 6px 8px; white-space: normal; text-align: center; }
+.mu-tip { background: #fff6d6; border-radius: 14px; padding: 8px 12px; margin: 8px 0; font-weight: 600; }
+.mu-sub-tip { background: #eef4ff; color: #2b4c7e; border-radius: 12px; padding: 6px 10px; margin: 4px 0 8px; font-weight: 700; text-align: center; font-size: 16px; }
+.mu-hint { background: #e8f4ff; }
+.mu-hint.is-ok { background: #e3f7e8; color: #1f5c2d; }
+.mu-hint.is-warn { background: #fff0d6; color: #7a4a10; }
+.mu-eq-bar { font-size: 30px; font-weight: 800; text-align: center; margin: 8px 0; color: #1e3f7a; letter-spacing: 1px; }
+.mu-ans-pill { min-width: 72px; min-height: 56px; display: inline-flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; background: #fff8db; border: 3px solid #f0b94a; border-radius: 16px; padding: 0 12px; }
+.mu-ctrl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+.mu-ctrl-col { background: #f6f9ff; border-radius: 16px; padding: 8px; text-align: center; }
+.mu-ctrl-lbl { font-size: 15px; font-weight: 800; display: block; margin-bottom: 4px; }
+.mu-toast { position: fixed; left: 50%; top: 140px; transform: translateX(-50%); z-index: 60; background: #3da35d; color: #fff; font-weight: 800; padding: 10px 18px; border-radius: 20px; max-width: 90vw; text-align: center; }
+
+/* Tab 1：乘法面積矩陣 */
+.mu-grid-wrap { display: flex; justify-content: center; margin: 10px 0; overflow: hidden; }
+.mu-matrix { display: grid; gap: 3px; background: #eef3fb; padding: 8px; border-radius: 14px; border: 2px solid #bfd3f2; max-width: 100%; }
+.mu-sq { width: 22px; height: 22px; border-radius: 5px; background: #5c85d6; }
+.mu-sq.c2 { background: #f08a4b; }
+.mu-sq.c3 { background: #48a866; }
+.mu-sq.c4 { background: #a86fd9; }
+
+/* Tab 2：分數面積切割 */
+.mu-frac-stage { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; margin: 10px 0; }
+.mu-frac-box { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.mu-frac-stage svg { max-width: 100%; height: auto; }
+.mu-slice { cursor: pointer; transition: opacity .15s; }
+.mu-slice:hover { opacity: .85; }
+.mu-equiv-box { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0; }
+.mu-equiv-pill { background: #eef7ff; border: 2px solid #9cc2eb; border-radius: 12px; padding: 4px 10px; font-weight: 800; color: #1e3f7a; }
+
+/* Tab 3：量角器與展開圖 */
+.mu-canvas-wrap { width: 100%; max-width: 300px; aspect-ratio: 1 / 1; margin: 6px auto 12px; }
+#mu-ang-cv, canvas[data-drawable="true"] {
+  width: 100%; height: 100%; display: block;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  cursor: grab;
+}
+#mu-ang-cv:active { cursor: grabbing; }
+.mu-net-svg { display: flex; justify-content: center; margin: 10px 0; }
+.mu-net-svg svg { width: 100%; max-width: 280px; height: auto; }
+
+/* Tab 4：天平與銜接國中 */
+.mu-scale-svg { display: flex; justify-content: center; margin: 6px 0; }
+.mu-scale-svg svg { width: 100%; max-width: 360px; height: auto; }
+.mu-br-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 8px 0; }
+.mu-br-step { background: #f0f5ff; border: 2px solid #bfd3f2; border-radius: 12px; padding: 4px 10px; font-weight: 800; color: #1e3f7a; }
+.mu-junior-bridge { background: linear-gradient(135deg, #eef4ff 0%, #fff8e6 100%); border-color: #7da2e8; }
+.mu-junior-bridge p { margin: 6px 0 12px; font-size: 16px; color: #394b63; }
+
+/* Tab 5：綜合闖關 */
+.mu-quiz-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.mu-quiz-card { flex-direction: column; min-height: 155px; padding: 12px 10px; text-align: center; white-space: normal; }
+.mu-quiz-icon { font-size: 40px; line-height: 1.1; }
+.mu-quiz-card small { font-weight: 400; font-size: 14px; color: #546e7a; }
+.mu-quiz-prog { margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: #fff3cf; color: #7a4f10; font-size: 13px; font-weight: 700; }
+.mu-quiz-prog.has-prog { background: #e3f7e8; color: #1f5c2d; }
+.mu-quiz-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mu-dots { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1 1 180px; min-width: 0; }
+.mu-shield-txt { font-size: 15px; font-weight: 800; color: #1e3f7a; white-space: nowrap; }
+.mu-shield-list { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.mu-shield { font-size: 20px; line-height: 1; display: inline-block; }
+.mu-shield.broken { opacity: .45; transform: scale(.88); }
+.mu-q-visual { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 10px 0; padding: 8px; background: #f8fbff; border-radius: 16px; }
+.mu-q-visual svg { max-width: 100%; height: auto; }
+.mu-q-prompt { font-size: 22px; font-weight: 800; text-align: center; margin: 10px 0; }
+.mu-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; margin: 10px 0; }
+.mu-opt { min-height: 68px; font-size: 24px; white-space: normal; text-align: center; }
+.mu-opt.ok { background: #9be7a8; border-color: #3da35d; }
+.mu-end-stars { font-size: 44px; }
+.mu-end-prog { font-weight: 700; color: #1f5c2d; background: #e8f7ec; }
+.shake { animation: mu-shake .45s; }
+@keyframes mu-shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+
+/* 家長專區 */
+.mu-gate { position: fixed; right: 10px; bottom: 10px; z-index: 30; display: flex; flex-direction: column; align-items: center; }
+.mu-gate-btn { position: relative; width: 64px; height: 64px; border-radius: 50%; padding: 0; font-size: 26px; user-select: none; -webkit-user-select: none; touch-action: none; }
+.mu-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none; }
+.mu-ring circle { fill: none; stroke-width: 3; }
+.mu-ring-bg { stroke: #eee; }
+.mu-ring-fg { stroke: #3da35d; stroke-dasharray: 119.4; stroke-dashoffset: 119.4; }
+.mu-ring-fg.go { stroke-dashoffset: 0; transition: stroke-dashoffset 2s linear; }
+.mu-gate-tip { font-size: 12px; background: #fff; border-radius: 8px; padding: 0 4px; }
+.mu-heat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
+.mu-heat-card { border-radius: 14px; padding: 10px; font-weight: 700; border: 2px solid #cddcf8; }
+.mu-heat-card.h0 { background: #f2f4f7; }
+.mu-heat-card.h1 { background: #ffe3c4; border-color: #f09a4a; }
+.mu-heat-card.h2 { background: #fff3c4; border-color: #e6b83a; }
+.mu-heat-card.h3 { background: #dff5e4; border-color: #48a866; }
+
+/* 彈窗與頁尾 */
+.mu-overlay { position: fixed; inset: 0; background: rgba(20, 30, 50, .55); z-index: 80; display: flex; align-items: center; justify-content: center; padding: 12px; }
+.mu-modal { background: #fff; border-radius: 24px; padding: 16px; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; }
+.mu-rest-emoji { font-size: 56px; }
+.mu-rest-count { font-size: 32px; margin: 8px 0; }
+.mu-footer { text-align: center; font-size: 13px; color: #546e7a; padding: 12px 10px; }
+.mu-footer p { margin: 2px 0; }
+
+/* 撒花 */
+.mu-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 90; overflow: hidden; }
+.mu-confetti span { position: absolute; top: -40px; font-size: 28px; animation: mu-fall 1.6s ease-in forwards; }
+@keyframes mu-fall { to { transform: translateY(110vh) rotate(360deg); opacity: .6; } }
+
+@media (min-width: 600px) {
+  .mu-tab { flex-direction: row; font-size: 17px; padding: 8px; }
+  .mu-tab span { font-size: 17px; }
+  .mu-sq { width: 26px; height: 26px; }
+}
+@media (max-width: 420px) {
+  .mu-btn-label { display: none; }
+  .mu-diff-btn { font-size: 15px; padding: 4px 6px; }
+  .mu-sq { width: 18px; height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shake, .mu-confetti span { animation: none; }
+}

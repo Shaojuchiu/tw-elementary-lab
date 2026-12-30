@@ -123,6 +123,8 @@
       b.setAttribute('aria-pressed', String(b.dataset.level === level));
     });
     $('mt-back').setAttribute('href', '../index.html?level=' + level);
+    var upperLink = $('mt-upper-link');
+    if (upperLink) upperLink.setAttribute('href', '../math-upper/index.html?level=' + level);
     if (B.mode === 'challenge') nextBondChallenge(); else renderBonds();
     setupNumberLine();
     if (C.mode === 'challenge') nextClockChallenge(); else renderClock();
