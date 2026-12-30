@@ -19,29 +19,35 @@ description: >-
   - 嚴禁搬運坊間正音教材、教科書掃描圖、出版社插圖或受版權保護之音檔。
   - 嚴禁寫入本機絕對路徑（`C:\...`、`G:\...`）、個人資料、API Key 或外部 CDN。
 
-## 2. 標準模組目錄與檔案隔離契約
+## 2. 標準模組目錄與檔案隔離契約（全站 13 館架構）
 ```text
 小學互動/
 ├── index.html                    # 僅由 @integrator 建立與維護（總覽入口＋家長 JSON 備份）
+├── home.js                       # 僅由 @integrator 維護（首頁難度同步與家長備份）
 ├── shared/                       # 僅由 @integrator 維護（共用設計系統、語音與儲存工具）
 │   ├── design-system.css
 │   ├── speech-audio.js           # 三層人聲引擎（真人音檔優先＋自然人聲篩選／中英獨立選擇器＋Web Audio 音效）
-│   └── storage.js                # tw_el_* 讀寫＋家長匯出／匯入 JSON
-├── bopomofo/                     # Phase 1：小一注音冒險島（專屬 Builder 隔離區）
-│   ├── index.html
-│   ├── bopomofo.css
-│   ├── bopomofo.js
-│   └── data/
-│       ├── symbols.js            # window.TW_EL_BOPOMOFO_SYMBOLS（37 音＋象形 SVG＋筆順）
-│       ├── syllables.js          # window.TW_EL_BOPOMOFO_SYLLABLES（合法拼音白名單＋例詞）
-│       └── bosses.js             # window.TW_EL_BOPOMOFO_BOSSES（四大魔王雙難度題組）
+│   └── storage.js                # tw_el_* 白名單儲存＋256 KB 備份防線＋防 iframe 橫幅
+├── bopomofo/                     # ✅ 小一先修：注音冒險島
+├── chinese/                      # 🔧 1–2 年級國語（待補標點符號與多音／形近字）
+├── chinese-mid/                  # 📋 3–4 年級國語（成語、修辭、易錯字、5W1H 閱讀）
+├── chinese-upper/                # 📋 5–6 年級國語（進階成語、作文結構、唐詩小古文 juniorBridge）
+├── math/                         # ✅ 1–2 年級數學（分合、數線、時鐘、錢幣）
+├── math-mid/                     # 📋 3–4 年級數學（乘除直式、四則步驟、分數小數、量角面積）
+├── math-upper/                   # 🔧 5–6 年級數學（升級：短除法、面積剪拼、排水法展開圖、速率、juniorBridge）
+├── english/                      # 📋 1–4 年級英語（字母名 vs Phonics、CVC、生活單字）
+├── english-upper/                # 📋 5–6 年級英語（300 核心字、基礎句型、對話閱讀 juniorBridge）
+├── science-mid/                  # 📋 3–4 年級自然（植物、昆蟲、電路磁鐵、光聲、天氣）
+├── science-upper/                # 📋 5–6 年級自然（月相、簡單機械、酸鹼熱傳導、生態 juniorBridge）
+├── social-mid/                   # 📋 3–4 年級社會（家鄉、台灣縣市地圖、地形氣候）
+├── social-upper/                 # 📋 5–6 年級社會（台灣史時間軸、民主法治、世界五大洲 juniorBridge）
 ├── scripts/
-│   └── verify.mjs                # 零依賴 Node 22 靜態＋無頭瀏覽器 CDP 驗收腳本
+│   └── verify.mjs                # 零依賴 Node 靜態＋node:vm 沙箱＋SVG XSS＋無頭瀏覽器 CDP 驗收腳本
 └── .github/workflows/
     ├── pages.yml
-    └── verify.yml
+    └── verify.yml                # 最小權限 contents: read + persist-credentials: false
 ```
-- **檔案隔離**：各模組 `Builder` 僅可修改自己被指派的模組目錄，禁止直接改動根目錄 `index.html` 或其他模組檔案。
+- **檔案隔離**：各模組 `Builder` 僅可修改自己被指派的模組目錄，禁止直接改動根目錄 `index.html`、`home.js` 或其他模組檔案。
 
 ## 3. 雙難度系統與全站狀態契約（小學生專用簡化版）
 - **雙難度鍵（嚴格二選一）**：
@@ -72,7 +78,11 @@ description: >-
   - **國小英文科 Phonics 專規**：每個字母與發音組須獨立提供 **Letter Name（字母名）** 與 **Letter Sound（Phonics 短音，如 `/æ/`、`/b/`）** 兩顆語音鍵，防止 TTS 將自然發音誤唸為字母名。
 - **護眼與家長鎖（Parent Gate）**：
   - 每回合 5–8 題（2–3 分鐘），累計完成 3 關自動彈出 30 秒護眼看遠方休息提示。
-  - 家長專區（弱項熱力圖、自訂聽寫、JSON 匯出／匯入）須長按 2 秒（`pointerdown` 計時防幼童誤觸）才可進入，並標註 `data-parent-only="true"` 供驗證腳本辨識。
+  - 家長專區（弱項熱力圖、自訂聽寫、JSON 匯出／匯入）須長按 2 秒（`pointerdown` 計時防幼童誤觸）才可進入，並標註 `data-parent-only="true"` 供驗證腳本辨識；匯入檔案前須先攔截超過 `262144` bytes（256 KB）之備份檔。
+- **教育公平無障礙與資安紅線（詳見 `SECURITY.md`）**：
+  - **色覺友善**：分數色塊、展開圖對面、幾何面積與統計圖禁止僅靠紅／綠顏色區分，必搭配數字、文字、符號或紋理標籤。
+  - **斷網無 TTS 可讀備援與低階效能**：除聽力專題外皆須有可讀文字／圖示備援；Canvas 禁止待機無操作時空轉 `requestAnimationFrame`。
+  - **嚴格 CSP 與零行內腳本**：所有正式 HTML 頁面強制宣告 `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">`，禁止行內 `<script>` 與 `on*=`；SVG 嚴禁 `<script>`、`<foreignObject>` 與外部 `xlink:href`。
 - **SVG 與筆順 Canvas 品質底線**：
   - 每個 `<svg>` 須設明確 `viewBox`，座標最多小數 1 位，所有 `<defs>` `id` 必加模組／單元前綴全域唯一（如 `bpm-bo-grad1`）。
   - 真實無頭瀏覽器 `getBBox()` 檢測全部 `<text>` 零重疊、零裁切。
@@ -83,6 +93,7 @@ description: >-
     - 具起筆綠點與筆順示範動畫，兒童寬容覆蓋率 **≥ 75%** 即給予撒花鼓勵過關。
 
 ## 5. 蜂群協作與跨模型 `@verifier` 驗收流程
+0. **開工前 108 課綱分年級盤點（Spec Gate，必守）**：任何新學科或新學段開工前，禁止直接照摘要寫扣；必須先產出對標台灣 108 課綱（南一／康軒／翰林共通主軸）之分年級單元盤點表、互動實驗室規格與目標題量，經使用者確認無核心遺漏後再派蜂群建置。
 1. **Builder 自檢**：每次完成單一檔案或模組後，先執行 `node scripts/verify.mjs` 確保靜態語法、Schema、離線安全與授權頁尾 0 錯。
 2. **統一收官跨模型驗證**：全模組落盤後，交由與 `Builder` **不同模型且唯讀**的 `@verifier` 執行：
    - `node scripts/verify.mjs --browser`（或指定 `--browser=bopomofo,index`）
