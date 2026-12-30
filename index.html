@@ -15,9 +15,12 @@
   .hero svg { width: 100%; max-width: 280px; height: auto; margin: 0 auto; display: block; }
   .hero h2 { font-size: 28px; }
   .hero .cta { margin-top: 8px; }
-  .soon-card { background: #f7f2e7; border-style: dashed; border-top: 8px solid var(--sub-color, var(--c-border)); box-shadow: none; display: flex; flex-direction: column; gap: 6px; }
-  .soon-card h3 { margin: 2px 0 0; font-size: 20px; }
-  .soon-card p { margin: 0; font-size: 16px; color: var(--c-ink-soft); }
+  .soon-card, .open-card { border-top: 8px solid var(--sub-color, var(--c-border)); display: flex; flex-direction: column; gap: 6px; }
+  .soon-card { background: #f7f2e7; border-style: dashed; box-shadow: none; }
+  .open-card { background: linear-gradient(180deg, #fffdf6, #fff3e6); text-decoration: none; color: var(--c-ink); }
+  .soon-card h3, .open-card h3 { margin: 2px 0 0; font-size: 20px; }
+  .soon-card p, .open-card p { margin: 0; font-size: 16px; color: var(--c-ink-soft); }
+  .open-card .cta { margin-top: auto; align-self: flex-start; }
   .card-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .soon-tag { display: inline-block; padding: 2px 12px; border-radius: 999px; background: var(--c-yellow); border: 2px solid var(--c-border); font-weight: 700; font-size: 14px; }
   .grade-tag { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #fff; border: 2px solid var(--c-border); font-weight: 700; font-size: 14px; color: var(--c-ink); }
@@ -82,11 +85,12 @@
 
     <h2 class="section-title">各科學習館</h2>
     <div class="grid">
-      <div class="card soon-card" style="--sub-color:#e05a47" aria-disabled="true">
-        <div class="card-tags"><span class="soon-tag">籌備中</span><span class="grade-tag">1–6 年級</span></div>
+      <a class="card open-card" id="home-chinese-link" href="chinese/index.html" style="--sub-color:#e05a47">
+        <div class="card-tags"><span class="soon-tag" style="background:var(--c-green);color:#fff">低年級已開放</span><span class="grade-tag">1–6 年級</span></div>
         <h3>國語</h3>
         <p>生字筆順、部首造詞、句型練習與短文閱讀。</p>
-      </div>
+        <span class="btn btn-primary cta" data-child-touch>出發練習</span>
+      </a>
       <div class="card soon-card" style="--sub-color:#2f7fd6" aria-disabled="true">
         <div class="card-tags"><span class="soon-tag">即將開放</span><span class="grade-tag">1–6 年級</span></div>
         <h3>數學</h3>

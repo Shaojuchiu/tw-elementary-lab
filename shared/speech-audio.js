@@ -11,6 +11,8 @@
 
   var ZH_RANK = [/natural/i, /neural/i, /online/i, /hsiaochen/i, /hsiaoyu/i, /yunjhe/i, /meijia|mei-jia/i, /google/i];
   var EN_RANK = [/natural/i, /neural/i, /aria/i, /jenny/i, /\bguy\b/i, /samantha/i, /karen/i, /google us english/i, /google uk english/i];
+  var ROBOTIC_RE = /hanhan|yating|zhiwei|desktop/i;
+  var NATURAL_RE = /natural|neural|online|hsiaochen|hsiaoyu|yunjhe|meijia|mei-jia|google|aria|jenny|samantha/i;
 
   function norm(l) { return String(l || '').replace('_', '-').toLowerCase(); }
   function isZh(v) {
@@ -24,7 +26,8 @@
   function score(v, rank) {
     var s = 0;
     for (var i = 0; i < rank.length; i++) if (rank[i].test(v.name)) s += (rank.length - i) * 10;
-    if (v.localService === false) s += 3;
+    if (v.localService === false) s += 8;
+    if (ROBOTIC_RE.test(v.name) && !/natural|neural|online/i.test(v.name)) s -= 40;
     return s;
   }
   function loadVoices() {
@@ -123,6 +126,8 @@
   /* Tier 2：speechSynthesis */
   function speakTts(group, text, opts, done) {
     if (!synth || !text) return done(false);
+    if (!allVoices.length) loadVoices();
+    if (curAudio) { try { curAudio.pause(); } catch (e) {} }
     var prefs = S().getVoicePrefs();
     var rate = opts.rate || (group === 'en' ? prefs.enRate : prefs.zhRate);
     try { synth.cancel(); } catch (e) {}
@@ -134,6 +139,9 @@
       u.lang = 'zh-TW';
     }
     if (v) u.voice = v;
+    if (!opts.rate && v && ROBOTIC_RE.test(v.name) && !/natural|neural|online/i.test(v.name) && rate < 0.95) {
+      rate = 1.0;
+    }
     u.rate = rate;
     u.pitch = opts.pitch || 1;
     u.onend = function () { done(true); };
@@ -248,6 +256,12 @@
       rates.appendChild(b);
     });
     wrap.appendChild(rates);
+    var zhList = getVoices('zh');
+    if (zhList.length && !zhList.some(function (v) { return NATURAL_RE.test(v.name); })) {
+      var note = mk('p', 'voice-note', '💡 目前瀏覽器僅提供系統基本音，聽起來較機械；Windows 電腦建議改用 Microsoft Edge 開啟，即可免費享有更溫柔的台灣自然人聲（HsiaoChen Natural）。');
+      note.style.cssText = 'margin:4px 0 0;font-size:14px;color:#7a5c3a;background:#fff4d4;padding:8px 10px;border-radius:12px;';
+      wrap.appendChild(note);
+    }
     el.appendChild(wrap);
   }
   function previewVoice(group, uri) {

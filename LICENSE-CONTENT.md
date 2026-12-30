@@ -20,3 +20,9 @@
 - 2017 © 教育部，國語注音符號手冊-開放部件。
 - 此素材依「創用CC 姓名標示 4.0 國際版本」授權條款進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。
 - 創用CC 姓名標示 4.0 國際版授權條款：https://creativecommons.org/licenses/by/4.0/deed.zh_TW
+
+### 國字筆順向量開放素材顯名聲明
+
+本站國小國語互動館（`chinese/data/stroke-glyphs.js`）所使用之國字筆順向量字形資料，係源自 **Make Me a Hanzi / hanzi-writer-data** 開放專案（衍生自台灣文鼎科技開放字型），採 **Arphic Public License** 授權釋出：
+
+- 本素材允許免費再散布與修改，惟須保留原授權條款與版權歸屬（Arphic Technology Co., Ltd. / Make Me a Hanzi）。

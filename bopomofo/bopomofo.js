@@ -15,9 +15,27 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function safe(fn, dflt) { try { var r = fn(); return r === undefined ? dflt : r; } catch (e) { return dflt; } }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function rubyCharHtml(ch, zy) {
+    if (!ch) return '';
+    var z = String(zy || '').trim();
+    if (!z) return esc(ch);
+    var isLight = false;
+    if (z.charAt(0) === '˙' || z.charAt(z.length - 1) === '˙') {
+      isLight = true;
+      z = z.replace(/˙/g, '');
+    }
+    var tone = '';
+    var last = z.charAt(z.length - 1);
+    if (last === 'ˊ' || last === 'ˇ' || last === 'ˋ') {
+      tone = last;
+      z = z.slice(0, -1);
+    }
+    var col = '<span class="tw-zy-col">' + (isLight ? '<span class="tw-zy-dot">˙</span>' : '') + '<span class="tw-zy-body">' + esc(z) + '</span></span>';
+    return '<ruby class="tw-ruby">' + esc(ch) + '<rt class="tw-rt">' + col + (tone ? '<span class="tw-zy-tone">' + esc(tone) + '</span>' : '') + '</rt></ruby>';
+  }
   function rubyHtml(arr) {
     if (!Array.isArray(arr)) return '';
-    return arr.map(function (r) { return '<ruby>' + esc(r.ch) + '<rt>' + esc(r.zy) + '</rt></ruby>'; }).join('');
+    return arr.map(function (r) { return r && r.ch ? rubyCharHtml(r.ch, r.zy) : ''; }).join('');
   }
   function symById(id) { for (var i = 0; i < SYMS.length; i++) if (SYMS[i].id === id) return SYMS[i]; return null; }
   function symByChar(c) { for (var i = 0; i < SYMS.length; i++) if (SYMS[i].symbol === c) return SYMS[i]; return null; }

@@ -86,11 +86,15 @@ select, input[type="text"], textarea {
 .level-switch button { background: #fff; }
 .level-switch button[aria-pressed="true"] { background: var(--c-primary); color: #fff; }
 
-/* 注音 ruby（台灣標準：注音置於字右側） */
+/* 注音 ruby（台灣標準：國字右側直式注音，跨瀏覽器一致） */
 ruby { ruby-align: center; }
 rt { font-size: 0.5em; font-weight: 500; color: var(--c-primary-dark); }
-ruby.zy-right { ruby-position: over; }
-.ruby-vertical { writing-mode: horizontal-tb; }
+ruby.tw-ruby { display: inline-flex; align-items: center; vertical-align: middle; line-height: 1.2; margin: 0 0.08em; }
+ruby.tw-ruby > rt.tw-rt { display: inline-flex; align-items: center; font-size: 0.34em; line-height: 1; font-weight: 700; color: var(--c-primary-dark); margin-left: 0.06em; user-select: none; }
+.tw-zy-col { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
+.tw-zy-dot { display: block; font-size: 0.9em; line-height: 0.65; margin-bottom: 0.06em; }
+.tw-zy-body { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: -0.04em; line-height: 1; }
+.tw-zy-tone { display: inline-block; font-size: 1.05em; line-height: 1; margin-left: 0.04em; font-weight: 800; }
 
 /* 溫柔晃動（答題回饋，不使用紅叉） */
 @keyframes tw-gentle-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }

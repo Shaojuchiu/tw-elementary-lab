@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<title>國小國語互動課本 ‧ 一二年級單元、筆順與造句</title>
+<link rel="stylesheet" href="../shared/design-system.css">
+<link rel="stylesheet" href="chinese.css">
+</head>
+<body>
+<header class="ch-top" role="banner">
+  <a class="ch-btn ch-back" id="ch-back" href="../index.html" aria-label="回首頁">🏠<span class="ch-btn-label">首頁</span></a>
+  <div class="ch-stars" aria-live="polite" title="星星勳章">⭐ <b id="ch-star-count">0</b></div>
+  <div class="ch-diff" role="group" aria-label="難度切換">
+    <button type="button" class="ch-btn ch-diff-btn" data-level="standard" aria-pressed="true">🌱 一般</button>
+    <button type="button" class="ch-btn ch-diff-btn" data-level="advanced" aria-pressed="false">🚀 進階</button>
+  </div>
+  <button type="button" class="ch-btn ch-voice-btn" id="ch-voice-open" aria-label="人聲試聽與選擇">🔊<span class="ch-btn-label">人聲</span></button>
+</header>
+
+<nav class="ch-tabs" role="tablist" aria-label="國小國語互動課本主選單">
+  <button type="button" class="ch-btn ch-tab" role="tab" data-tab="textbook" aria-selected="true">📖<span>國語課本</span></button>
+  <button type="button" class="ch-btn ch-tab" role="tab" data-tab="radicals" aria-selected="false">🧩<span>部首家族</span></button>
+  <button type="button" class="ch-btn ch-tab" role="tab" data-tab="quests" aria-selected="false">🏆<span>綜合挑戰</span></button>
+</nav>
+
+<main class="ch-main" id="ch-main">
+  <div class="ch-toast" id="ch-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- 主區 1：國語課本（預設主畫面） -->
+  <section class="ch-panel" id="panel-textbook" role="tabpanel" aria-label="國語課本單元">
+    <div class="ch-grade-bar" role="group" aria-label="切換年級">
+      <button type="button" class="ch-btn ch-grade-btn" data-grade="1" aria-pressed="true">🌱 一年級（1–6 課）</button>
+      <button type="button" class="ch-btn ch-grade-btn" data-grade="2" aria-pressed="false">🌿 二年級（7–12 課）</button>
+    </div>
+
+    <div class="ch-lesson-list" id="ch-lesson-list" role="group" aria-label="選擇課次"></div>
+
+    <div class="ch-steps" role="tablist" aria-label="本課四步驟學習流程">
+      <button type="button" class="ch-btn ch-step-btn" role="tab" data-step="read" aria-selected="true">📖<span>讀課文</span></button>
+      <button type="button" class="ch-btn ch-step-btn" role="tab" data-step="vocab" aria-selected="false">✍️<span>學字詞</span></button>
+      <button type="button" class="ch-btn ch-step-btn" role="tab" data-step="sentence" aria-selected="false">🧱<span>我會造句</span></button>
+      <button type="button" class="ch-btn ch-step-btn" role="tab" data-step="check" aria-selected="false">✅<span>課後小練</span></button>
+    </div>
+
+    <!-- 步驟 1：讀課文 -->
+    <article class="ch-card" id="step-read">
+      <div class="ch-lsn-svg" id="ch-lsn-svg"></div>
+      <div class="ch-lsn-head">
+        <span class="ch-pill" id="ch-lsn-genre"></span>
+        <h2 id="ch-lsn-title"></h2>
+      </div>
+      <p class="ch-tip" id="ch-lsn-tip"></p>
+      <div class="ch-row">
+        <button type="button" class="ch-btn ch-primary" id="ch-read-all">🔊 整課朗讀</button>
+        <button type="button" class="ch-btn" id="ch-read-slow">🐢 慢速跟讀</button>
+        <button type="button" class="ch-btn" id="ch-toggle-rt" aria-pressed="false">👀 隱藏注音</button>
+      </div>
+      <p class="ch-sub-hint">點任何一句就會唸給你聽；點彩色生字可直接去學寫字！</p>
+      <div class="ch-lsn-lines" id="ch-lsn-lines"></div>
+    </article>
+
+    <!-- 步驟 2：學字詞與筆順 -->
+    <article class="ch-card" id="step-vocab" hidden>
+      <h3 class="ch-h">本課生字（點字學造詞與描紅）</h3>
+      <div class="ch-vocab-pick" id="ch-vocab-pick" role="group" aria-label="本課生字"></div>
+      <div class="ch-vocab-detail" id="ch-vocab-detail">
+        <div class="ch-detail-head">
+          <div class="ch-big-char" id="ch-d-char"></div>
+          <div class="ch-detail-meta">
+            <div class="ch-pills" id="ch-d-pills"></div>
+            <div class="ch-row">
+              <button type="button" class="ch-btn ch-primary" id="ch-d-speak">🔊 唸字詞</button>
+              <button type="button" class="ch-btn" id="ch-d-slow">🐢 慢慢唸</button>
+            </div>
+          </div>
+        </div>
+        <p class="ch-tip" id="ch-d-tip"></p>
+        <h4 class="ch-h">生活造詞（點詞聽發音）</h4>
+        <div class="ch-words" id="ch-d-words"></div>
+        <div class="ch-example">
+          <span class="ch-sentence" id="ch-d-sentence"></span>
+          <button type="button" class="ch-btn" id="ch-d-sent-btn" aria-label="朗讀例句">🔊 例句</button>
+        </div>
+      </div>
+
+      <div class="ch-trace-box" id="ch-trace-section">
+        <h3 class="ch-h">✍️ 跟著筆順描一描</h3>
+        <div class="ch-trace-head" id="ch-trace-head"></div>
+        <div class="ch-canvas-wrap" id="ch-canvas-wrap">
+          <canvas id="ch-ghost" width="320" height="320" aria-hidden="true"></canvas>
+          <canvas id="ch-draw" width="320" height="320" data-drawable="true" aria-label="國字描紅畫布：用手指、滑鼠或觸控筆沿著字模描"></canvas>
+        </div>
+        <div class="ch-meter" aria-label="描紅完成度"><div class="ch-meter-fill" id="ch-meter-fill"></div></div>
+        <p class="ch-tip" id="ch-trace-msg">從綠點 1 開始，依筆順沿著字模描一描！</p>
+        <div class="ch-row ch-center-row">
+          <button type="button" class="ch-btn ch-primary" id="ch-trace-demo">▶️ 筆順示範</button>
+          <button type="button" class="ch-btn" id="ch-trace-clear">🔄 重寫</button>
+          <button type="button" class="ch-btn" id="ch-trace-speak">🔊 聽讀音</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 步驟 3：我會造句・語文天地 -->
+    <section id="step-sentence" hidden>
+      <div id="ch-sb-list"></div>
+    </section>
+
+    <!-- 步驟 4：課後小練 -->
+    <article class="ch-card" id="step-check" hidden>
+      <div id="ch-check-play">
+        <div class="ch-quest-bar">
+          <span class="ch-pill" id="ch-check-label">本課隨堂練</span>
+          <div class="ch-dots" id="ch-check-dots" aria-label="護盾進度"></div>
+        </div>
+        <div class="ch-q-prompt" id="ch-ck-prompt"></div>
+        <div class="ch-row ch-center-row">
+          <button type="button" class="ch-btn ch-primary" id="ch-ck-speak">🔊 聽題目</button>
+        </div>
+        <div class="ch-options" id="ch-ck-options"></div>
+        <p class="ch-tip ch-hint" id="ch-ck-hint" hidden></p>
+        <div class="ch-row ch-center-row"><button type="button" class="ch-btn ch-primary" id="ch-ck-next" hidden>下一題 ➡️</button></div>
+      </div>
+      <div class="ch-center" id="ch-check-end" hidden>
+        <div class="ch-end-stars" id="ch-ck-end-stars"></div>
+        <h2 id="ch-ck-end-title">本課完成！</h2>
+        <p class="ch-tip ch-end-prog" id="ch-ck-end-prog"></p>
+        <div class="ch-row ch-center-row">
+          <button type="button" class="ch-btn ch-accent" id="ch-ck-next-lesson" hidden>➡️ 進入下一課</button>
+          <button type="button" class="ch-btn ch-primary" id="ch-ck-again">🔁 再練一次</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 主區 2：部首家族 -->
+  <section class="ch-panel" id="panel-radicals" role="tabpanel" aria-label="部首家族與積木配對" hidden>
+    <div class="ch-row ch-between">
+      <h2 class="ch-h">12 個常用部首家族</h2>
+      <button type="button" class="ch-btn ch-accent" id="ch-rad-quiz-btn">🎲 部首配對挑戰</button>
+    </div>
+    <article class="ch-card" id="ch-rad-quiz" hidden>
+      <div class="ch-row ch-between">
+        <h3>🎲 部首配對挑戰</h3>
+        <button type="button" class="ch-btn" id="ch-rad-quiz-close">回部首牆</button>
+      </div>
+      <div class="ch-rad-q-char" id="ch-rq-char"></div>
+      <div class="ch-row ch-center-row">
+        <button type="button" class="ch-btn ch-primary" id="ch-rq-speak">🔊 聽聽看</button>
+      </div>
+      <p class="ch-tip" id="ch-rq-prompt">這個字屬於哪一個部首家族？</p>
+      <div class="ch-options" id="ch-rq-options"></div>
+      <p class="ch-tip ch-hint" id="ch-rq-hint" hidden></p>
+      <div class="ch-row ch-center-row"><button type="button" class="ch-btn ch-primary" id="ch-rq-next" hidden>下一題 ➡️</button></div>
+    </article>
+    <div class="ch-rad-grid" id="ch-rad-grid"></div>
+    <article class="ch-card" id="ch-rad-detail" hidden>
+      <div class="ch-rad-head" id="ch-rad-head"></div>
+      <div class="ch-rad-members" id="ch-rad-members"></div>
+    </article>
+  </section>
+
+  <!-- 主區 3：綜合挑戰（200 題大題庫） -->
+  <section class="ch-panel" id="panel-quests" role="tabpanel" aria-label="國語綜合挑戰" hidden>
+    <div id="ch-quest-menu" class="ch-quest-menu"></div>
+    <article class="ch-card" id="ch-quest-play" hidden>
+      <div class="ch-quest-bar">
+        <button type="button" class="ch-btn" id="ch-quest-quit" aria-label="回關卡選單">⬅️</button>
+        <div class="ch-dots" id="ch-quest-dots" aria-label="護盾進度"></div>
+      </div>
+      <div class="ch-passage" id="ch-q-passage" hidden>
+        <p id="ch-q-passage-text"></p>
+        <button type="button" class="ch-btn" id="ch-q-passage-speak">🔊 唸短文</button>
+      </div>
+      <div class="ch-q-prompt" id="ch-q-prompt"></div>
+      <div class="ch-row ch-center-row">
+        <button type="button" class="ch-btn ch-primary" id="ch-q-speak">🔊 聽題目</button>
+      </div>
+      <div class="ch-options" id="ch-q-options"></div>
+      <p class="ch-tip ch-hint" id="ch-q-hint" hidden></p>
+      <div class="ch-row ch-center-row"><button type="button" class="ch-btn ch-primary" id="ch-q-next" hidden>下一題 ➡️</button></div>
+    </article>
+    <article class="ch-card ch-center" id="ch-quest-end" hidden>
+      <div class="ch-end-stars" id="ch-end-stars"></div>
+      <h2 id="ch-end-title">闖關成功！</h2>
+      <p class="ch-tip ch-end-prog" id="ch-end-prog"></p>
+      <div class="ch-row ch-center-row">
+        <button type="button" class="ch-btn ch-primary" id="ch-end-again">挑戰下一組新題 🔄</button>
+        <button type="button" class="ch-btn" id="ch-end-menu">🏆 選別的關卡</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- 家長專區 -->
+  <section class="ch-panel ch-parent" id="panel-parent" data-parent-only="true" aria-label="家長專區" hidden>
+    <div class="ch-row ch-between">
+      <h2>👪 家長專區</h2>
+      <button type="button" class="ch-btn ch-primary" id="ch-parent-close">離開家長區</button>
+    </div>
+    <article class="ch-card">
+      <h3>12 課完成進度</h3>
+      <div class="ch-parent-lessons" id="ch-parent-lessons"></div>
+    </article>
+    <article class="ch-card">
+      <h3>68 生字精熟熱力圖</h3>
+      <div class="ch-legend"><i class="h0"></i>未練習 <i class="h1"></i>要加油 <i class="h2"></i>進步中 <i class="h3"></i>很熟了</div>
+      <div class="ch-heat" id="ch-heat"></div>
+    </article>
+    <article class="ch-card">
+      <h3>自訂聽寫清單</h3>
+      <p class="ch-privacy">⚠️ 僅存於本機瀏覽器，請勿輸入真實姓名、電話或個資。</p>
+      <form class="ch-row" id="ch-dict-form">
+        <input type="text" id="ch-dict-input" class="ch-input" maxlength="16" placeholder="輸入詞彙，例如：太陽、白雲" aria-label="新增聽寫詞彙">
+        <button type="submit" class="ch-btn ch-primary">➕ 新增</button>
+      </form>
+      <ul class="ch-dict" id="ch-dict-list"></ul>
+      <div class="ch-row">
+        <button type="button" class="ch-btn ch-accent" id="ch-dict-start">📣 開始報讀</button>
+        <button type="button" class="ch-btn" id="ch-dict-again" hidden>🔊 再唸一次</button>
+        <button type="button" class="ch-btn" id="ch-dict-next" hidden>下一個 ➡️</button>
+      </div>
+      <p class="ch-tip" id="ch-dict-status"></p>
+    </article>
+    <article class="ch-card">
+      <h3>人聲選擇與語速</h3>
+      <div id="ch-parent-voice"></div>
+    </article>
+    <article class="ch-card">
+      <h3>備份（tw_el_* 資料）</h3>
+      <div class="ch-row">
+        <button type="button" class="ch-btn ch-primary" id="ch-export">⬇️ 匯出 JSON</button>
+        <label class="ch-btn" for="ch-import-file">⬆️ 匯入 JSON</label>
+        <input type="file" id="ch-import-file" accept="application/json,.json" hidden>
+      </div>
+      <p class="ch-tip" id="ch-backup-msg"></p>
+    </article>
+  </section>
+</main>
+
+<div class="ch-gate">
+  <button type="button" class="ch-btn ch-gate-btn" id="ch-gate" aria-label="家長入口：請長按 2 秒">
+    <svg viewBox="0 0 44 44" class="ch-ring" aria-hidden="true"><circle class="ch-ring-bg" cx="22" cy="22" r="19"/><circle class="ch-ring-fg" id="ch-ring-fg" cx="22" cy="22" r="19"/></svg>
+    <span>👪</span>
+  </button>
+  <span class="ch-gate-tip">家長長按 2 秒</span>
+</div>
+
+<div class="ch-overlay" id="ch-voice-dlg" role="dialog" aria-modal="true" aria-label="人聲選擇" hidden>
+  <div class="ch-modal">
+    <h3>🔊 人聲選擇</h3>
+    <div id="ch-voice-box"></div>
+    <div class="ch-row"><button type="button" class="ch-btn ch-primary" id="ch-voice-close">完成</button></div>
+  </div>
+</div>
+
+<div class="ch-overlay" id="ch-rest" role="dialog" aria-modal="true" aria-label="護眼休息" hidden>
+  <div class="ch-modal ch-center">
+    <div class="ch-rest-emoji" aria-hidden="true">👀🌳</div>
+    <h2>小眼睛看遠方休息一下</h2>
+    <div class="ch-rest-count"><b id="ch-rest-sec">30</b> 秒</div>
+    <button type="button" class="ch-btn ch-primary" id="ch-rest-skip">我休息好了</button>
+  </div>
+</div>
+
+<footer class="ch-footer">
+  <p>程式碼：PolyForm Noncommercial 1.0.0 ｜ 教材與插圖：CC BY-NC-SA 4.0</p>
+  <p>國字筆順向量：Make Me a Hanzi / hanzi-writer-data（Arphic Public License，衍生自台灣文鼎科技開放字型）</p>
+  <p>非商業公益專案，任何商業使用須事先取得原作者書面同意。</p>
+</footer>
+
+<script src="../shared/storage.js"></script>
+<script src="../shared/speech-audio.js"></script>
+<script src="data/stroke-glyphs.js"></script>
+<script src="data/characters.js"></script>
+<script src="data/lessons.js"></script>
+<script src="data/radicals.js"></script>
+<script src="data/quests.js"></script>
+<script src="chinese.js"></script>
+</body>
+</html>

@@ -14,8 +14,8 @@
 2. **聽覺優先、自然人聲選擇與零機械音防呆（國語＋英文科必守）**：
    - 低年級與注音專區假設使用者「尚不識字」，所有指令與題目須配語音按鈕與直觀圖示。
    - **三層人聲發音策略（避免奇怪機械音）**：
-     - **Tier 1 離線真人音檔優先**：37 個單音注音、核心結合韻與國小英文 Phonics 短音（如 `/æ/`、`/b/`，TTS 極易唸成字母名或唸歪）預留離線真人短音插槽（`assets/audio/`，並可選支援家長／老師本機錄音覆寫），有真人音檔即優先播放。
-     - **Tier 2 自然人聲智慧篩選＋手動人聲選擇器**：詞句與單字朗讀採 `speechSynthesis`，須監聽 `voiceschanged` 並優先挑選高品質自然人聲（如 `Natural`／`Neural`／`Online`／`HsiaoChen`／`HsiaoYu`／`Meijia`／`Google`；英文優先 `en-US`／`en-GB` 之 `Natural`／`Aria`／`Jenny`／`Samantha`／`Google US English`），**並於介面提供「中文人聲／英文人聲」獨立下拉選擇器、即時試聽鍵與慢速跟讀切換**，偏好存於 `tw_el_voice_prefs`。
+     - **Tier 1 離線真人音檔優先**：37 個單音注音、核心結合韻與國小英文 Phonics 短音（如 `/æ/`、`/b/`，TTS 極易唸成字母名或唸歪）預留離線真人短音插槽（`assets/audio/`，並可選支援家長／老師本機錄音覆寫），有真人音檔即優先播放。**體積邊界**：僅針對上述 TTS 易唸歪之短音打包輕量離線音檔，不為長篇課文或大量題庫塞入數十 MB 音檔，以維持偏鄉弱網秒開與輕量可攜初衷。
+     - **Tier 2 自然人聲智慧篩選＋手動人聲選擇器**：詞句與單字朗讀採 `speechSynthesis`，須監聽 `voiceschanged` 並對舊版 Windows SAPI 機械音（`Hanhan`／`Yating`／`Zhiwei`／`Desktop`）降權，優先挑選高品質自然人聲（如 `Natural`／`Neural`／`Online`／`HsiaoChen`／`HsiaoYu`／`Meijia`／`Google`；Windows 推薦使用 **Microsoft Edge** 享有免費自然人聲；英文優先 `en-US`／`en-GB` 之 `Natural`／`Aria`／`Jenny`／`Samantha`／`Google US English`），**並於介面提供「中文人聲／英文人聲」獨立下拉選擇器、即時試聽鍵與慢速跟讀切換**，偏好存於 `tw_el_voice_prefs`。
      - **國小英文科特別紅線**：英文單字、例句與 Phonics 須嚴格鎖定 `en-US`／`en-GB` 自然人聲，**嚴禁退回中文語音引擎硬唸英文**；字母學習須清楚區分「字母名（Letter Name）」與「自然發音（Letter Sound / Phonics）」，並預設提供慢速跟讀模式（如 `0.8x`）。
      - **Tier 3 Web Audio 僅作音效**：Web Audio API 僅用於過關撒花、按鈕回饋與聲調高低視覺輔助音，不用於模擬人聲。
 3. **大觸控、零硬體門檻與防挫敗體驗**：

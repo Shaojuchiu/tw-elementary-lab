@@ -4,6 +4,7 @@
   var ST = window.TW_EL_STORAGE;
   var AU = window.TW_EL_AUDIO;
   var link = document.getElementById('home-bopomofo-link');
+  var chineseLink = document.getElementById('home-chinese-link');
   var btns = document.querySelectorAll('.level-switch button');
 
   function setUrlLevel(lv) {
@@ -17,6 +18,7 @@
   function sync(explicitLv) {
     var lv = (explicitLv === 'advanced' || explicitLv === 'standard') ? explicitLv : ST.getDifficulty();
     link.setAttribute('href', 'bopomofo/index.html?level=' + lv);
+    if (chineseLink) chineseLink.setAttribute('href', 'chinese/index.html?level=' + lv);
     Array.prototype.forEach.call(btns, function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-level') === lv));
     });

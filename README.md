@@ -38,13 +38,25 @@
 - [x] **護眼提醒＋家長共學鎖（Parent Gate）**：每 3 關 30 秒護眼倒數、長按 2 秒查看孩子 37 音弱項熱力圖、自訂聽寫考題、跨裝置 JSON 備份
 
 ### Phase 2：國小低年級（1–2 年級）
-- [ ] 低年級國語（生字筆順與造詞圖卡）
+- [x] 低年級國語（仿南一／康軒／翰林 12 課原創生活課文、68 字 Arphic PL 標準筆順描紅 Canvas、24 組照樣寫短語／句型互動造句、60 課後隨堂題＋12 部首家族＋200 題跨課總複習）
 - [ ] 低年級數學（10 以內合成分解、數線加減、互動時鐘與認識台灣錢幣 Canvas）
 
 ### Phase 3：國小中高年級（3–6 年級）＆小升國銜接＆國際多語移植
 - [ ] 視覺化九九乘法／分數面積／立體展開圖實驗室、國小自然與 **Phonics 自然發音英文（獨立英文自然人聲選擇器、慢速跟讀、區分字母名與 Phonics 發音）**
 - [ ] `juniorBridge` 直通 [tw-highschool-lab 國中部](https://shaojuchiu.github.io/tw-highschool-lab/junior/)，貫通 **K–12 十二年一貫**！
 - [ ] 補齊 **`README.en.md`**，特設 **「Adapt This Blueprint to Your Language（移植到其他語系）」** 專節：說明如何替換 `assets/audio/` 短音包＋向量筆順 JSON＋合法音節白名單，讓各國偏鄉教師直接改造成日文假名、韓文字母（Hangul）、泰語或本土母語離線啟蒙學習站。
+
+---
+
+## 🔊 語音朗讀與瀏覽器建議（避免機械音）
+
+為兼顧**偏鄉弱網快速下載與輕量離線**，本專案不為長篇課文與數百道題目打包數十 MB 的音檔，而是採分層語音設計：
+- **核心短音（離線真人音檔）**：37 個注音單音（及未來英文 Phonics 短音）因系統 TTS 極易唸歪，已直接內建輕量離線真人音檔（約 1.3 MB）。
+- **課文、造句與題目朗讀（系統自然人聲 `speechSynthesis`）**：音質取決於裝置與瀏覽器提供的語音引擎——
+  - **Windows 電腦（強烈推薦）**：請使用 **Microsoft Edge** 開啟，內建免費台灣自然神經網路人聲（`Microsoft HsiaoChen / HsiaoYu Online (Natural)`），聽起來溫柔自然；**Chrome** 在 Windows 本機常只提供舊版 SAPI 語音（`Hanhan / Yating Desktop`），機械味較重。
+  - **macOS / iPhone / iPad**：預設優先挑選 `Meijia（美佳）` 台灣中文語音。
+  - **Android 手機／平板**：建議於系統設定確認已啟用 `Google 國語（臺灣）` 語音。
+  - **完全斷網離線時**：仍會自動退回裝置本機語音，確保 100% 可用；隨時可點右上角「🔊 人聲」手動切換與試聽。
 
 ---
 
@@ -67,3 +79,4 @@
 - 2017 © 教育部，國語注音符號手冊-開放部件。
 - 此素材依「創用CC 姓名標示 4.0 國際版本」授權條款進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。
 - 創用CC 姓名標示 4.0 國際版授權條款：https://creativecommons.org/licenses/by/4.0/deed.zh_TW
+- **國字筆順向量（`chinese/data/stroke-glyphs.js`）**：源自 Make Me a Hanzi / hanzi-writer-data（衍生自台灣文鼎科技開放字型），採 **Arphic Public License** 授權（保留原授權條款與版權歸屬）。
